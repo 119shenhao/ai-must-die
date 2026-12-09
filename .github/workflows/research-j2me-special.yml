@@ -1,5 +1,5 @@
 name: J2ME special mechanics and media research
-# Isolated original-engine fixture and independent media audit.
+# Retry fixtures with reflection inflation disabled; media audit reproducible.
 on:
   workflow_dispatch:
   push:
