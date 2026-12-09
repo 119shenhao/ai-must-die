@@ -25,3 +25,6 @@
 - [关卡统计复现脚本](analyze-levels.py)
 
 - [第五阶段：特殊机关、资源与音频专项](PHASE5_SPECIAL_RESEARCH.md)
+
+- [第六阶段：角色、流程、存档与显示](PHASE6_FLOW_RESEARCH.md)
+- [第七阶段：实际音频播放与时序](PHASE7_AUDIO_RESEARCH.md)
