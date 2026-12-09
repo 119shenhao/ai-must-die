@@ -1,5 +1,5 @@
 name: J2ME emulator validation
-# Round 5: delegate the telemetry helper to the system class loader.
+# Round 6: extended closed-loop flight and obstacle exposure.
 on:
   workflow_dispatch:
   push:

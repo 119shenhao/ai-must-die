@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
 game="$(realpath "$1")"
 emulator="$(realpath "$2")"
 out="$(realpath -m "$3")"
@@ -39,24 +40,13 @@ snap 04-ready
 xdotool keydown q
 sleep 0.12
 xdotool keyup q
-xdotool keydown 5
-sleep 0.18
-snap 05-initial-rise
-sleep 0.22
-snap 05-rise-later
-xdotool keyup 5
-for i in 1 2 3 4 5 6; do
-  sleep 0.14
-  snap "06-release-$i"
+python3 "$here/flight-controller.py" &
+controller_pid=$!
+for i in $(seq 1 10); do
+  sleep 2
+  snap "05-controlled-flight-$i"
 done
-for i in 1 2 3; do
-  xdotool keydown 5
-  sleep 0.25
-  snap "07-hold-$i"
-  xdotool keyup 5
-  sleep 0.25
-  snap "08-release-$i"
-done
+wait "$controller_pid"
 key w 1
 snap 07-pause-attempt
 # Fail explicitly unless motion data from active gameplay was actually recorded.
