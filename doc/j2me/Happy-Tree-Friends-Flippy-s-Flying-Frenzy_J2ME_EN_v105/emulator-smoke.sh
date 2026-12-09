@@ -42,7 +42,7 @@ sleep 0.12
 xdotool keyup q
 python3 "$here/flight-controller.py" &
 controller_pid=$!
-for i in $(seq 1 26); do
+for i in $(seq 1 36); do
   sleep 2
   snap "05-controlled-flight-$i"
 done
@@ -67,6 +67,10 @@ print("Event rows:",len(hits),"Layout rows:",len(objects),"Distinct hit object i
 assert objects, "missing obstacle snapshots"
 assert hits, "no obstacle hit events captured"
 assert len(hits)%2==0, "unpaired hit entry/exit"
+valid=[(a,b) for a,b in zip(hits[::2],hits[1::2]) if a["phase"]=="0" and b["phase"]=="1" and int(b["damage"])>int(a["damage"])]
+print("Scoring events:",len(valid),"Distinct scoring objects:",len({b["index"] for a,b in valid}),"Verified max scoring combo:",max((int(b["combo"]) for a,b in valid),default=0))
+# A genuine combo must be evidenced by a scoring event with the exact bonus.
+assert any(int(b["combo"])>=3 and int(b["pending"])-int(a["pending"])==int(b["damage"])-int(a["damage"])+20*int(b["combo"]) for a,b in valid), "three-hit combo reward not dynamically verified"
 PY
 kill -0 "$pid"
 sha256sum ./*.png > screenshot-sha256.txt

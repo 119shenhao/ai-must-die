@@ -1,5 +1,5 @@
 name: J2ME emulator validation
-# Round 7: obstacle event entry/exit logging and geometry-guided input.
+# Round 8: real collision geometry and safe craft clearance; require verified combo bonus.
 on:
   workflow_dispatch:
   push:

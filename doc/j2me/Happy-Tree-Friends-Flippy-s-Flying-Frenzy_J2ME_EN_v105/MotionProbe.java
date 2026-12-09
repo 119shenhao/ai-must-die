@@ -7,7 +7,7 @@ import jdk.internal.org.objectweb.asm.*;
 public final class MotionProbe {
   private static PrintWriter out,events,obstacles;
   private static ClassLoader gameLoader;
-  private static Field objects,combo,pending,obsType,obsX,obsY,obsW,obsH,eventStep,eventMode,eventScore,eventDamage,eventLives,eventCamera;
+  private static Field objects,combo,pending,obsType,obsX,obsY,obsW,obsH,obsCX,obsCY,obsCW,obsCH,obsShape,eventStep,eventMode,eventScore,eventDamage,eventLives,eventCamera;
   private static boolean eventFailed,layoutFailed;
   private static int lastLayout=-10000;
   private static Field nodes,vx,vy,gravity,step,mode,pause,keys,camera,score,damage,lives,body,craft,controller,vertical,crash;
@@ -18,7 +18,7 @@ public final class MotionProbe {
     events=new PrintWriter(new FileWriter(new File(new File(path).getAbsoluteFile().getParentFile(),"hits.csv")),true);
     obstacles=new PrintWriter(new FileWriter(new File(new File(path).getAbsoluteFile().getParentFile(),"obstacles.csv")),true);
     events.println("elapsed_ms,step,phase,index,type,x,y,combo,pending,score,damage,lives,mode,camera");
-    obstacles.println("step,index,type,x,y,w,h");
+    obstacles.println("step,index,type,x,y,w,h,cx,cy,cw,ch,shape");
     start=System.nanoTime();
     out.println("elapsed_ms,step,mode,paused,fire,camera_x,vertical_fp,gravity_fp,score,damage,lives,crash,craft_x,craft_y,body_x,body_y,node,x_fp,y_fp,vx_fp,vy_fp");
     inst.addTransformer(new ClassFileTransformer() {
@@ -62,6 +62,7 @@ public final class MotionProbe {
     objects=field(lc,"a",Array.newInstance(cc,0).getClass(),true);
     combo=field(lc,"J",int.class,true);pending=field(hc,"j",int.class,true);
     obsType=field(cc,"a",byte.class,false);obsX=field(cc,"a",int.class,false);obsY=field(cc,"b",int.class,false);obsW=field(cc,"c",int.class,false);obsH=field(cc,"d",int.class,false);
+    obsCX=field(cc,"e",int.class,false);obsCY=field(cc,"f",int.class,false);obsCW=field(cc,"i",int.class,false);obsCH=field(cc,"j",int.class,false);obsShape=field(cc,"b",byte.class,false);
     eventStep=field(ec,"e",int.class,true);eventMode=field(ec,"m",int.class,true);eventScore=field(hc,"i",int.class,true);eventDamage=field(hc,"l",int.class,true);eventLives=field(hc,"k",int.class,true);eventCamera=field(lc,"i",int.class,true);
   }
   public static void hit(int index,int phase) {
@@ -79,7 +80,7 @@ public final class MotionProbe {
       eventFields();int s=eventStep.getInt(null);if(s-lastLayout<15&&s>=lastLayout)return;
       lastLayout=s;
       Object[] a=(Object[])objects.get(null);if(a==null)return;
-      for(int i=0;i<a.length;i++){Object o=a[i];if(o!=null)obstacles.println(s+","+i+","+obsType.getByte(o)+","+obsX.getInt(o)+","+obsY.getInt(o)+","+obsW.getInt(o)+","+obsH.getInt(o));}
+      for(int i=0;i<a.length;i++){Object o=a[i];if(o!=null)obstacles.println(s+","+i+","+obsType.getByte(o)+","+obsX.getInt(o)+","+obsY.getInt(o)+","+obsW.getInt(o)+","+obsH.getInt(o)+","+obsCX.getInt(o)+","+obsCY.getInt(o)+","+obsCW.getInt(o)+","+obsCH.getInt(o)+","+obsShape.getByte(o));}
     } catch(Throwable t){layoutFailed=true;System.err.println("MotionProbe layout failed");t.printStackTrace();}
   }
   public static void capture(Object h) {
