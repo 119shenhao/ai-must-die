@@ -1,5 +1,5 @@
 name: J2ME emulator validation
-# Round 6: extended closed-loop flight and obstacle exposure.
+# Round 7: obstacle event entry/exit logging and geometry-guided input.
 on:
   workflow_dispatch:
   push:

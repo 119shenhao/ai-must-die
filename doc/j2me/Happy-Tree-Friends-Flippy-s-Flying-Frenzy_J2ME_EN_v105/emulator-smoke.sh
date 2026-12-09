@@ -42,7 +42,7 @@ sleep 0.12
 xdotool keyup q
 python3 "$here/flight-controller.py" &
 controller_pid=$!
-for i in $(seq 1 10); do
+for i in $(seq 1 26); do
   sleep 2
   snap "05-controlled-flight-$i"
 done
@@ -59,6 +59,14 @@ assert len(active)>=60, f"insufficient active rows: {len(active)}"
 assert {r["fire"] for r in active}=={"0","1"}, "missing input transition"
 assert len({r["camera_x"] for r in active})>5, "missing camera movement"
 print(f"Captured {len(active)} active node samples; {len({r['step'] for r in active})} update steps")
+with open("hits.csv") as f:
+    hits=list(csv.DictReader(f))
+with open("obstacles.csv") as f:
+    objects=list(csv.DictReader(f))
+print("Event rows:",len(hits),"Layout rows:",len(objects),"Distinct hit object indices:",len({r["index"] for r in hits}),"Max combo:",max((int(r["combo"]) for r in hits),default=0))
+assert objects, "missing obstacle snapshots"
+assert hits, "no obstacle hit events captured"
+assert len(hits)%2==0, "unpaired hit entry/exit"
 PY
 kill -0 "$pid"
 sha256sum ./*.png > screenshot-sha256.txt
