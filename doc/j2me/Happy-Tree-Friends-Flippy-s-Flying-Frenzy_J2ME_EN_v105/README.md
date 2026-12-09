@@ -23,3 +23,5 @@
 - [运动基准数据](MOTION_BASELINE.md)
 - [第四阶段：18关解析与难度设计](PHASE4_LEVEL_ANALYSIS.md)
 - [关卡统计复现脚本](analyze-levels.py)
+
+- [第五阶段：特殊机关、资源与音频专项](PHASE5_SPECIAL_RESEARCH.md)
