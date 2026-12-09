@@ -9,31 +9,50 @@ java -jar "$emulator" "file://$game" 176 208 3 > emulator.log 2>&1 &
 pid=$!
 trap 'kill "$pid" 2>/dev/null || true' EXIT
 snap() { import -window root "$1.png"; printf '%s %s\n' "$(date -u +%FT%T.%NZ)" "$1" >> timeline.txt; }
-key() { xdotool key "$1"; sleep "${2:-1}"; }
+key() { xdotool keydown "$1"; sleep 0.16; xdotool keyup "$1"; sleep "${2:-1}"; }
 sleep 12
 kill -0 "$pid"
 xdotool search --onlyvisible --pid "$pid" > windows.txt
 win="$(tail -1 windows.txt)"
 xdotool windowfocus --sync "$win"
+xdotool mousemove --window "$win" 120 120 click 1
 snap 00-startup
-key Return 3
-snap 01-enter
-key Return 3
-snap 02-selection
-key Return 12
-snap 03-loading
-key q 3
-snap 04-softkey
+key w 2
+snap 01-sound-off
+if cmp -s 00-startup.png 01-sound-off.png; then
+  echo "Sound prompt did not change; trying left softkey."
+  key q 2
+  snap 01-sound-retry
+fi
+for i in $(seq 1 8); do
+  key 5 0.8
+  snap "02-intro-$i"
+done
+sleep 6
+snap 03-menu-attempt
+key 5 2
+snap 04-selection-attempt
+key 5 10
+snap 04-loading-attempt
+for i in 1 2 3; do
+  key q 1
+  snap "04-confirm-$i"
+done
 # Capture both input and release, without claiming that the game has entered play.
 for i in 1 2 3; do
-  xdotool keydown Return
+  xdotool keydown 5
   sleep 0.65
   snap "05-hold-$i"
-  xdotool keyup Return
+  xdotool keyup 5
   sleep 0.65
   snap "06-release-$i"
 done
 key w 1
 snap 07-pause-attempt
 kill -0 "$pid"
-echo "Capture complete; screenshots need visual review to establish game state."
+sha256sum ./*.png > screenshot-sha256.txt
+if [ "$(cut -d" " -f1 screenshot-sha256.txt | sort -u | wc -l)" -lt 2 ]; then
+  echo "ERROR: identical captures; no visual progress established" >&2
+  exit 1
+fi
+echo "Capture complete; gameplay state still requires visual review."

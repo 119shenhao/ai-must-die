@@ -23,6 +23,18 @@ jobs:
           git clone https://github.com/hex007/freej2me.git "$RUNNER_TEMP/freej2me"
           cd "$RUNNER_TEMP/freej2me"
           git checkout --detach eb4ac87e9a0b212ba701691eb67ee4892b2b1173
+          # Adapt only the emulator for headless MIDI and keyboard focus; original JAR is unchanged.
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("src/org/recompile/mobile/PlatformPlayer.java")
+          s = p.read_text()
+          assert "MidiSystem.getSequencer()" in s
+          p.write_text(s.replace("MidiSystem.getSequencer()", "MidiSystem.getSequencer(false)").replace("midi.close();", "if (midi != null) midi.close();"))
+          p = Path("src/org/recompile/freej2me/FreeJ2ME.java")
+          s = p.read_text()
+          assert "main.setVisible(true);" in s
+          p.write_text(s.replace("main.setVisible(true);", "main.setVisible(true);\n\t\tlcd.setFocusable(true);\n\t\tlcd.requestFocus();").replace('//~ System.out.println("keyPressed:  " + Integer.toString(mobikey));', 'System.out.println("keyPressed: " + mobikey);'))
+          PY
           ant
           test -s build/freej2me.jar
       - name: Run original JAR and capture input sequence
