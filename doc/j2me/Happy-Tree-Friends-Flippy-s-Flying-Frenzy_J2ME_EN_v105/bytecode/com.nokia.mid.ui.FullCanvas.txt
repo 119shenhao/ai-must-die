@@ -1,0 +1,15 @@
+Compiled from "FullCanvas.java"
+public abstract class com.nokia.mid.ui.FullCanvas extends javax.microedition.lcdui.Canvas {
+  protected com.nokia.mid.ui.FullCanvas();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method javax/microedition/lcdui/Canvas."<init>":()V
+       4: return
+    LineNumberTable:
+      line 14: 0
+      line 15: 4
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       5     0  this   Lcom/nokia/mid/ui/FullCanvas;
+}

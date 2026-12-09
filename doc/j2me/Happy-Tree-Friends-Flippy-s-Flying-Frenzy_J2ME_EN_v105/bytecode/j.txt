@@ -1,0 +1,538 @@
+public final class j {
+  private java.lang.String a;
+    descriptor: Ljava/lang/String;
+
+  public static java.lang.String[] a;
+    descriptor: [Ljava/lang/String;
+
+  public static java.lang.String[] b;
+    descriptor: [Ljava/lang/String;
+
+  public j();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #12                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: ldc           #42                 // String FlippyS60.N
+       7: putfield      #9                  // Field a:Ljava/lang/String;
+      10: aload_0
+      11: invokespecial #18                 // Method b:()Z
+      14: pop
+      15: return
+
+  private boolean b();
+    descriptor: ()Z
+    Code:
+       0: aconst_null
+       1: astore_1
+       2: aload_0
+       3: getfield      #9                  // Field a:Ljava/lang/String;
+       6: iconst_0
+       7: invokestatic  #25                 // Method javax/microedition/rms/RecordStore.openRecordStore:(Ljava/lang/String;Z)Ljavax/microedition/rms/RecordStore;
+      10: astore_1
+      11: goto          17
+      14: pop
+      15: iconst_0
+      16: ireturn
+      17: aload_1
+      18: invokevirtual #22                 // Method javax/microedition/rms/RecordStore.getNumRecords:()I
+      21: istore_2
+      22: goto          28
+      25: pop
+      26: iconst_0
+      27: ireturn
+      28: bipush        14
+      30: newarray       byte
+      32: astore_3
+      33: iload_2
+      34: getstatic     #11                 // Field b:[Ljava/lang/String;
+      37: arraylength
+      38: if_icmpne     212
+      41: iconst_0
+      42: istore        4
+      44: iload         4
+      46: iload_2
+      47: if_icmpge     206
+      50: aload_1
+      51: iload         4
+      53: iconst_1
+      54: iadd
+      55: aload_3
+      56: iconst_0
+      57: invokevirtual #23                 // Method javax/microedition/rms/RecordStore.getRecord:(I[BI)I
+      60: pop
+      61: getstatic     #10                 // Field a:[Ljava/lang/String;
+      64: iload         4
+      66: ldc           #29                 // String
+      68: aastore
+      69: iconst_0
+      70: istore        5
+      72: iload         5
+      74: bipush        8
+      76: if_icmpge     123
+      79: aload_3
+      80: iload         5
+      82: baload
+      83: bipush        31
+      85: if_icmplt     117
+      88: new           #7                  // class java/lang/StringBuffer
+      91: dup
+      92: invokespecial #13                 // Method java/lang/StringBuffer."<init>":()V
+      95: getstatic     #10                 // Field a:[Ljava/lang/String;
+      98: iload         4
+     100: dup2_x1
+     101: aaload
+     102: invokevirtual #15                 // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+     105: aload_3
+     106: iload         5
+     108: baload
+     109: i2c
+     110: invokevirtual #16                 // Method java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;
+     113: invokevirtual #28                 // Method java/lang/StringBuffer.toString:()Ljava/lang/String;
+     116: aastore
+     117: iinc          5, 1
+     120: goto          72
+     123: getstatic     #11                 // Field b:[Ljava/lang/String;
+     126: iload         4
+     128: new           #7                  // class java/lang/StringBuffer
+     131: dup
+     132: invokespecial #13                 // Method java/lang/StringBuffer."<init>":()V
+     135: ldc           #29                 // String
+     137: invokevirtual #15                 // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+     140: new           #7                  // class java/lang/StringBuffer
+     143: dup
+     144: invokespecial #13                 // Method java/lang/StringBuffer."<init>":()V
+     147: ldc           #29                 // String
+     149: invokevirtual #15                 // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+     152: aload_3
+     153: bipush        8
+     155: baload
+     156: invokevirtual #17                 // Method java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;
+     159: aload_3
+     160: bipush        9
+     162: baload
+     163: invokevirtual #17                 // Method java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;
+     166: aload_3
+     167: bipush        10
+     169: baload
+     170: invokevirtual #17                 // Method java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;
+     173: aload_3
+     174: bipush        11
+     176: baload
+     177: invokevirtual #17                 // Method java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;
+     180: aload_3
+     181: bipush        12
+     183: baload
+     184: invokevirtual #17                 // Method java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;
+     187: invokevirtual #28                 // Method java/lang/StringBuffer.toString:()Ljava/lang/String;
+     190: invokestatic  #26                 // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+     193: invokevirtual #17                 // Method java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;
+     196: invokevirtual #28                 // Method java/lang/StringBuffer.toString:()Ljava/lang/String;
+     199: aastore
+     200: iinc          4, 1
+     203: goto          44
+     206: goto          212
+     209: pop
+     210: iconst_0
+     211: ireturn
+     212: aload_1
+     213: invokevirtual #20                 // Method javax/microedition/rms/RecordStore.closeRecordStore:()V
+     216: goto          222
+     219: pop
+     220: iconst_0
+     221: ireturn
+     222: iconst_1
+     223: ireturn
+    Exception table:
+       from    to  target type
+           2    11    14   Class java/lang/Exception
+          17    22    25   Class java/lang/Exception
+          41   206   209   Class java/lang/Exception
+         212   216   219   Class java/lang/Exception
+
+  public final boolean a();
+    descriptor: ()Z
+    Code:
+       0: aload_0
+       1: getfield      #9                  // Field a:Ljava/lang/String;
+       4: invokestatic  #21                 // Method javax/microedition/rms/RecordStore.deleteRecordStore:(Ljava/lang/String;)V
+       7: goto          11
+      10: pop
+      11: aload_0
+      12: getfield      #9                  // Field a:Ljava/lang/String;
+      15: iconst_1
+      16: invokestatic  #25                 // Method javax/microedition/rms/RecordStore.openRecordStore:(Ljava/lang/String;Z)Ljavax/microedition/rms/RecordStore;
+      19: astore_1
+      20: goto          26
+      23: pop
+      24: iconst_0
+      25: ireturn
+      26: getstatic     #11                 // Field b:[Ljava/lang/String;
+      29: arraylength
+      30: bipush        13
+      32: multianewarray #1,  2             // class "[[B"
+      36: astore_2
+      37: iconst_0
+      38: istore_3
+      39: iload_3
+      40: getstatic     #11                 // Field b:[Ljava/lang/String;
+      43: arraylength
+      44: if_icmpge     191
+      47: getstatic     #11                 // Field b:[Ljava/lang/String;
+      50: iload_3
+      51: aaload
+      52: invokestatic  #26                 // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+      55: istore        4
+      57: iconst_0
+      58: istore        5
+      60: iload         5
+      62: getstatic     #10                 // Field a:[Ljava/lang/String;
+      65: iload_3
+      66: aaload
+      67: invokevirtual #24                 // Method java/lang/String.length:()I
+      70: if_icmpge     96
+      73: aload_2
+      74: iload_3
+      75: aaload
+      76: iload         5
+      78: getstatic     #10                 // Field a:[Ljava/lang/String;
+      81: iload_3
+      82: aaload
+      83: iload         5
+      85: invokevirtual #19                 // Method java/lang/String.charAt:(I)C
+      88: i2b
+      89: bastore
+      90: iinc          5, 1
+      93: goto          60
+      96: aload_2
+      97: iload_3
+      98: aaload
+      99: bipush        8
+     101: iload         4
+     103: sipush        10000
+     106: idiv
+     107: i2b
+     108: bastore
+     109: iload         4
+     111: sipush        10000
+     114: irem
+     115: istore        4
+     117: aload_2
+     118: iload_3
+     119: aaload
+     120: bipush        9
+     122: iload         4
+     124: sipush        1000
+     127: idiv
+     128: i2b
+     129: bastore
+     130: iload         4
+     132: sipush        1000
+     135: irem
+     136: istore        4
+     138: aload_2
+     139: iload_3
+     140: aaload
+     141: bipush        10
+     143: iload         4
+     145: bipush        100
+     147: idiv
+     148: i2b
+     149: bastore
+     150: iload         4
+     152: bipush        100
+     154: irem
+     155: istore        4
+     157: aload_2
+     158: iload_3
+     159: aaload
+     160: bipush        11
+     162: iload         4
+     164: bipush        10
+     166: idiv
+     167: i2b
+     168: bastore
+     169: iload         4
+     171: bipush        10
+     173: irem
+     174: istore        4
+     176: aload_2
+     177: iload_3
+     178: aaload
+     179: bipush        12
+     181: iload         4
+     183: i2b
+     184: bastore
+     185: iinc          3, 1
+     188: goto          39
+     191: aload_1
+     192: invokevirtual #22                 // Method javax/microedition/rms/RecordStore.getNumRecords:()I
+     195: istore_3
+     196: goto          202
+     199: pop
+     200: iconst_0
+     201: ireturn
+     202: iload_3
+     203: ifeq          246
+     206: iconst_0
+     207: istore        4
+     209: iload         4
+     211: aload_2
+     212: arraylength
+     213: if_icmpge     240
+     216: aload_1
+     217: iload         4
+     219: iconst_1
+     220: iadd
+     221: aload_2
+     222: iload         4
+     224: aaload
+     225: iconst_0
+     226: aload_2
+     227: iload         4
+     229: aaload
+     230: arraylength
+     231: invokevirtual #27                 // Method javax/microedition/rms/RecordStore.setRecord:(I[BII)V
+     234: iinc          4, 1
+     237: goto          209
+     240: goto          283
+     243: pop
+     244: iconst_0
+     245: ireturn
+     246: iconst_0
+     247: istore        4
+     249: iload         4
+     251: aload_2
+     252: arraylength
+     253: if_icmpge     277
+     256: aload_1
+     257: aload_2
+     258: iload         4
+     260: aaload
+     261: iconst_0
+     262: aload_2
+     263: iload         4
+     265: aaload
+     266: arraylength
+     267: invokevirtual #14                 // Method javax/microedition/rms/RecordStore.addRecord:([BII)I
+     270: pop
+     271: iinc          4, 1
+     274: goto          249
+     277: goto          283
+     280: pop
+     281: iconst_0
+     282: ireturn
+     283: aload_1
+     284: invokevirtual #20                 // Method javax/microedition/rms/RecordStore.closeRecordStore:()V
+     287: goto          293
+     290: pop
+     291: iconst_0
+     292: ireturn
+     293: iconst_1
+     294: ireturn
+    Exception table:
+       from    to  target type
+           0     7    10   Class java/lang/Exception
+          11    20    23   Class java/lang/Exception
+         191   196   199   Class java/lang/Exception
+         206   240   243   Class java/lang/Exception
+         246   277   280   Class java/lang/Exception
+         283   287   290   Class java/lang/Exception
+
+  public static boolean a(int);
+    descriptor: (I)Z
+    Code:
+       0: iload_0
+       1: getstatic     #11                 // Field b:[Ljava/lang/String;
+       4: getstatic     #11                 // Field b:[Ljava/lang/String;
+       7: arraylength
+       8: iconst_1
+       9: isub
+      10: aaload
+      11: invokestatic  #26                 // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+      14: if_icmplt     19
+      17: iconst_1
+      18: ireturn
+      19: iconst_0
+      20: ireturn
+
+  public static void a(java.lang.String, int);
+    descriptor: (Ljava/lang/String;I)V
+    Code:
+       0: getstatic     #11                 // Field b:[Ljava/lang/String;
+       3: getstatic     #11                 // Field b:[Ljava/lang/String;
+       6: arraylength
+       7: iconst_1
+       8: isub
+       9: new           #7                  // class java/lang/StringBuffer
+      12: dup
+      13: invokespecial #13                 // Method java/lang/StringBuffer."<init>":()V
+      16: ldc           #29                 // String
+      18: invokevirtual #15                 // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+      21: iload_1
+      22: invokevirtual #17                 // Method java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;
+      25: invokevirtual #28                 // Method java/lang/StringBuffer.toString:()Ljava/lang/String;
+      28: aastore
+      29: getstatic     #10                 // Field a:[Ljava/lang/String;
+      32: getstatic     #11                 // Field b:[Ljava/lang/String;
+      35: arraylength
+      36: iconst_1
+      37: isub
+      38: new           #7                  // class java/lang/StringBuffer
+      41: dup
+      42: invokespecial #13                 // Method java/lang/StringBuffer."<init>":()V
+      45: ldc           #29                 // String
+      47: invokevirtual #15                 // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+      50: aload_0
+      51: invokevirtual #15                 // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+      54: invokevirtual #28                 // Method java/lang/StringBuffer.toString:()Ljava/lang/String;
+      57: aastore
+      58: iconst_0
+      59: istore_3
+      60: iload_3
+      61: getstatic     #11                 // Field b:[Ljava/lang/String;
+      64: arraylength
+      65: if_icmpge     162
+      68: iload_3
+      69: iconst_1
+      70: iadd
+      71: istore        4
+      73: iload         4
+      75: getstatic     #11                 // Field b:[Ljava/lang/String;
+      78: arraylength
+      79: if_icmpge     156
+      82: getstatic     #11                 // Field b:[Ljava/lang/String;
+      85: iload_3
+      86: aaload
+      87: invokestatic  #26                 // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+      90: getstatic     #11                 // Field b:[Ljava/lang/String;
+      93: iload         4
+      95: aaload
+      96: invokestatic  #26                 // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+      99: if_icmpge     150
+     102: getstatic     #11                 // Field b:[Ljava/lang/String;
+     105: iload_3
+     106: aaload
+     107: astore_2
+     108: getstatic     #11                 // Field b:[Ljava/lang/String;
+     111: iload_3
+     112: getstatic     #11                 // Field b:[Ljava/lang/String;
+     115: iload         4
+     117: aaload
+     118: aastore
+     119: getstatic     #11                 // Field b:[Ljava/lang/String;
+     122: iload         4
+     124: aload_2
+     125: aastore
+     126: getstatic     #10                 // Field a:[Ljava/lang/String;
+     129: iload_3
+     130: aaload
+     131: astore_2
+     132: getstatic     #10                 // Field a:[Ljava/lang/String;
+     135: iload_3
+     136: getstatic     #10                 // Field a:[Ljava/lang/String;
+     139: iload         4
+     141: aaload
+     142: aastore
+     143: getstatic     #10                 // Field a:[Ljava/lang/String;
+     146: iload         4
+     148: aload_2
+     149: aastore
+     150: iinc          4, 1
+     153: goto          73
+     156: iinc          3, 1
+     159: goto          60
+     162: return
+
+  public static {};
+    descriptor: ()V
+    Code:
+       0: bipush        10
+       2: anewarray     #6                  // class java/lang/String
+       5: dup
+       6: iconst_0
+       7: ldc           #41                 // String Flippy
+       9: aastore
+      10: dup
+      11: iconst_1
+      12: ldc           #43                 // String Lifty
+      14: aastore
+      15: dup
+      16: iconst_2
+      17: ldc           #47                 // String Shifty
+      19: aastore
+      20: dup
+      21: iconst_3
+      22: ldc           #40                 // String Flaky
+      24: aastore
+      25: dup
+      26: iconst_4
+      27: ldc           #48                 // String Sniffles
+      29: aastore
+      30: dup
+      31: iconst_5
+      32: ldc           #45                 // String Petunia
+      34: aastore
+      35: dup
+      36: bipush        6
+      38: ldc           #44                 // String Nutty
+      40: aastore
+      41: dup
+      42: bipush        7
+      44: ldc           #50                 // String The Mole
+      46: aastore
+      47: dup
+      48: bipush        8
+      50: ldc           #46                 // String Pop
+      52: aastore
+      53: dup
+      54: bipush        9
+      56: ldc           #49                 // String Splendid
+      58: aastore
+      59: putstatic     #10                 // Field a:[Ljava/lang/String;
+      62: bipush        10
+      64: anewarray     #6                  // class java/lang/String
+      67: dup
+      68: iconst_0
+      69: ldc           #31                 // String 100
+      71: aastore
+      72: dup
+      73: iconst_1
+      74: ldc           #39                 // String 90
+      76: aastore
+      77: dup
+      78: iconst_2
+      79: ldc           #38                 // String 80
+      81: aastore
+      82: dup
+      83: iconst_3
+      84: ldc           #37                 // String 70
+      86: aastore
+      87: dup
+      88: iconst_4
+      89: ldc           #36                 // String 60
+      91: aastore
+      92: dup
+      93: iconst_5
+      94: ldc           #35                 // String 50
+      96: aastore
+      97: dup
+      98: bipush        6
+     100: ldc           #34                 // String 40
+     102: aastore
+     103: dup
+     104: bipush        7
+     106: ldc           #33                 // String 30
+     108: aastore
+     109: dup
+     110: bipush        8
+     112: ldc           #32                 // String 20
+     114: aastore
+     115: dup
+     116: bipush        9
+     118: ldc           #30                 // String 10
+     120: aastore
+     121: putstatic     #11                 // Field b:[Ljava/lang/String;
+     124: return
+}

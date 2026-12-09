@@ -1,0 +1,38 @@
+Compiled from "DirectGraphics.java"
+public interface com.nokia.mid.ui.DirectGraphics {
+  public abstract void setARGBColor(int);
+    descriptor: (I)V
+
+  public abstract void drawTriangle(int, int, int, int, int, int, int);
+    descriptor: (IIIIIII)V
+
+  public abstract void fillTriangle(int, int, int, int, int, int, int);
+    descriptor: (IIIIIII)V
+
+  public abstract void drawPolygon(int[], int, int[], int, int, int);
+    descriptor: ([II[IIII)V
+
+  public abstract void fillPolygon(int[], int, int[], int, int, int);
+    descriptor: ([II[IIII)V
+
+  public abstract void drawPixels(int[], boolean, int, int, int, int, int, int, int, int);
+    descriptor: ([IZIIIIIIII)V
+
+  public abstract void drawPixels(byte[], byte[], int, int, int, int, int, int, int, int);
+    descriptor: ([B[BIIIIIIII)V
+
+  public abstract void drawPixels(short[], boolean, int, int, int, int, int, int, int, int);
+    descriptor: ([SZIIIIIIII)V
+
+  public abstract void getPixels(int[], int, int, int, int, int, int, int);
+    descriptor: ([IIIIIIII)V
+
+  public abstract void getPixels(byte[], byte[], int, int, int, int, int, int, int);
+    descriptor: ([B[BIIIIIII)V
+
+  public abstract void getPixels(short[], int, int, int, int, int, int, int);
+    descriptor: ([SIIIIIII)V
+
+  public abstract void drawImage(javax.microedition.lcdui.Image, int, int, int, int);
+    descriptor: (Ljavax/microedition/lcdui/Image;IIII)V
+}

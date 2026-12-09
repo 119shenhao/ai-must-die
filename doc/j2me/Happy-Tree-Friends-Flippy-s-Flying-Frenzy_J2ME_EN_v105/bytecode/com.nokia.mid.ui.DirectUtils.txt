@@ -1,0 +1,92 @@
+Compiled from "DirectUtils.java"
+public abstract class com.nokia.mid.ui.DirectUtils {
+  public com.nokia.mid.ui.DirectUtils();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+    LineNumberTable:
+      line 11: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       5     0  this   Lcom/nokia/mid/ui/DirectUtils;
+
+  public static com.nokia.mid.ui.DirectGraphics getDirectGraphics(javax.microedition.lcdui.Graphics);
+    descriptor: (Ljavax/microedition/lcdui/Graphics;)Lcom/nokia/mid/ui/DirectGraphics;
+    Code:
+       0: new           #2                  // class com/nokia/mid/ui/DirectGraphicsImplemented
+       3: dup
+       4: aload_0
+       5: invokespecial #3                  // Method com/nokia/mid/ui/DirectGraphicsImplemented."<init>":(Ljavax/microedition/lcdui/Graphics;)V
+       8: areturn
+    LineNumberTable:
+      line 14: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       9     0     g   Ljavax/microedition/lcdui/Graphics;
+
+  public static javax.microedition.lcdui.Image createImage(byte[], int, int);
+    descriptor: ([BII)Ljavax/microedition/lcdui/Image;
+    Code:
+       0: aload_0
+       1: iload_1
+       2: iload_2
+       3: invokestatic  #4                  // Method javax/microedition/lcdui/Image.createImage:([BII)Ljavax/microedition/lcdui/Image;
+       6: areturn
+    LineNumberTable:
+      line 17: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       7     0 imageData   [B
+          0       7     1 imageOffset   I
+          0       7     2 imageLength   I
+
+  public static javax.microedition.lcdui.Image createImage(int, int, int);
+    descriptor: (III)Ljavax/microedition/lcdui/Image;
+    Code:
+       0: iload_0
+       1: iload_1
+       2: invokestatic  #5                  // Method javax/microedition/lcdui/Image.createImage:(II)Ljavax/microedition/lcdui/Image;
+       5: astore_3
+       6: aload_3
+       7: invokevirtual #6                  // Method javax/microedition/lcdui/Image.getGraphics:()Ljavax/microedition/lcdui/Graphics;
+      10: astore        4
+      12: aload         4
+      14: invokevirtual #7                  // Method javax/microedition/lcdui/Graphics.getColor:()I
+      17: istore        5
+      19: aload         4
+      21: iload_2
+      22: invokevirtual #8                  // Method javax/microedition/lcdui/Graphics.setColor:(I)V
+      25: aload         4
+      27: iconst_0
+      28: iconst_0
+      29: iload_0
+      30: iconst_1
+      31: isub
+      32: iload_1
+      33: iconst_1
+      34: isub
+      35: invokevirtual #9                  // Method javax/microedition/lcdui/Graphics.fillRect:(IIII)V
+      38: aload         4
+      40: iload         5
+      42: invokevirtual #8                  // Method javax/microedition/lcdui/Graphics.setColor:(I)V
+      45: aload_3
+      46: areturn
+    LineNumberTable:
+      line 21: 0
+      line 22: 6
+      line 23: 12
+      line 24: 19
+      line 25: 25
+      line 26: 38
+      line 27: 45
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      47     0 width   I
+          0      47     1 height   I
+          0      47     2 ARGBcolor   I
+          6      41     3 my_image   Ljavax/microedition/lcdui/Image;
+         12      35     4 my_graphics   Ljavax/microedition/lcdui/Graphics;
+         19      28     5 old_color   I
+}

@@ -1,0 +1,392 @@
+public final class i extends javax.microedition.lcdui.game.GameCanvas {
+  public static boolean[] a;
+    descriptor: [Z
+
+  public static boolean[] b;
+    descriptor: [Z
+
+  public boolean a;
+    descriptor: Z
+
+  public i();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: iconst_0
+       2: invokespecial #26                 // Method javax/microedition/lcdui/game/GameCanvas."<init>":(Z)V
+       5: aload_0
+       6: iconst_0
+       7: putfield      #9                  // Field a:Z
+      10: aload_0
+      11: iconst_1
+      12: invokevirtual #36                 // Method javax/microedition/lcdui/Canvas.setFullScreenMode:(Z)V
+      15: return
+
+  public final void hideNotify();
+    descriptor: ()V
+    Code:
+       0: getstatic     #10                 // Field FlippysFlyingFrenzy.a:Le;
+       3: ifnull        9
+       6: invokestatic  #31                 // Method e.e:()V
+       9: return
+
+  public final void a();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokevirtual #33                 // Method javax/microedition/lcdui/Canvas.getWidth:()I
+       4: putstatic     #11                 // Field FlippysFlyingFrenzy.a:I
+       7: aload_0
+       8: invokevirtual #32                 // Method javax/microedition/lcdui/Canvas.getHeight:()I
+      11: putstatic     #17                 // Field FlippysFlyingFrenzy.b:I
+      14: iconst_4
+      15: newarray       int
+      17: dup
+      18: iconst_0
+      19: bipush        15
+      21: iastore
+      22: dup
+      23: iconst_1
+      24: getstatic     #11                 // Field FlippysFlyingFrenzy.a:I
+      27: bipush        15
+      29: isub
+      30: iastore
+      31: dup
+      32: iconst_2
+      33: getstatic     #11                 // Field FlippysFlyingFrenzy.a:I
+      36: bipush        15
+      38: isub
+      39: iastore
+      40: dup
+      41: iconst_3
+      42: bipush        15
+      44: iastore
+      45: putstatic     #12                 // Field g.a:[I
+      48: iconst_4
+      49: newarray       int
+      51: dup
+      52: iconst_0
+      53: bipush        47
+      55: iastore
+      56: dup
+      57: iconst_1
+      58: bipush        47
+      60: iastore
+      61: dup
+      62: iconst_2
+      63: getstatic     #17                 // Field FlippysFlyingFrenzy.b:I
+      66: bipush        47
+      68: isub
+      69: iastore
+      70: dup
+      71: iconst_3
+      72: getstatic     #17                 // Field FlippysFlyingFrenzy.b:I
+      75: bipush        47
+      77: isub
+      78: iastore
+      79: putstatic     #18                 // Field g.b:[I
+      82: return
+      83: pop
+      84: return
+    Exception table:
+       from    to  target type
+           0    82    83   Class java/lang/Exception
+
+  public final void paint(javax.microedition.lcdui.Graphics);
+    descriptor: (Ljavax/microedition/lcdui/Graphics;)V
+    Code:
+       0: aload_0
+       1: getfield      #9                  // Field a:Z
+       4: ifne          8
+       7: return
+       8: getstatic     #13                 // Field FlippysFlyingFrenzy.a:Lg;
+      11: ifnull        27
+      14: getstatic     #13                 // Field FlippysFlyingFrenzy.a:Lg;
+      17: aload_1
+      18: invokevirtual #27                 // Method g.a:(Ljavax/microedition/lcdui/Graphics;)V
+      21: aload_0
+      22: iconst_0
+      23: putfield      #9                  // Field a:Z
+      26: return
+      27: getstatic     #10                 // Field FlippysFlyingFrenzy.a:Le;
+      30: ifnull        55
+      33: getstatic     #10                 // Field FlippysFlyingFrenzy.a:Le;
+      36: getfield      #14                 // Field e.a:Z
+      39: ifeq          55
+      42: getstatic     #10                 // Field FlippysFlyingFrenzy.a:Le;
+      45: aload_1
+      46: invokevirtual #28                 // Method e.a:(Ljavax/microedition/lcdui/Graphics;)V
+      49: aload_0
+      50: iconst_0
+      51: putfield      #9                  // Field a:Z
+      54: return
+      55: return
+      56: dup
+      57: astore_2
+      58: invokevirtual #34                 // Method java/lang/Throwable.printStackTrace:()V
+      61: return
+    Exception table:
+       from    to  target type
+           8    26    56   Class java/lang/Exception
+          27    54    56   Class java/lang/Exception
+
+  public final void b();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: iconst_1
+       2: putfield      #9                  // Field a:Z
+       5: aload_0
+       6: invokevirtual #35                 // Method javax/microedition/lcdui/Canvas.repaint:()V
+       9: return
+
+  public final void keyPressed(int);
+    descriptor: (I)V
+    Code:
+       0: iload_1
+       1: getstatic     #23                 // Field FlippysFlyingFrenzy.e:[I
+       4: invokestatic  #29                 // Method FlippysFlyingFrenzy.a:(I[I)Z
+       7: ifeq          16
+      10: getstatic     #15                 // Field a:[Z
+      13: iconst_0
+      14: iconst_1
+      15: bastore
+      16: iload_1
+      17: getstatic     #24                 // Field FlippysFlyingFrenzy.f:[I
+      20: invokestatic  #29                 // Method FlippysFlyingFrenzy.a:(I[I)Z
+      23: ifeq          32
+      26: getstatic     #15                 // Field a:[Z
+      29: iconst_1
+      30: iconst_1
+      31: bastore
+      32: iload_1
+      33: getstatic     #25                 // Field FlippysFlyingFrenzy.g:[I
+      36: invokestatic  #29                 // Method FlippysFlyingFrenzy.a:(I[I)Z
+      39: ifeq          48
+      42: getstatic     #15                 // Field a:[Z
+      45: iconst_2
+      46: iconst_1
+      47: bastore
+      48: iload_1
+      49: getstatic     #16                 // Field FlippysFlyingFrenzy.a:[I
+      52: invokestatic  #29                 // Method FlippysFlyingFrenzy.a:(I[I)Z
+      55: ifeq          64
+      58: getstatic     #15                 // Field a:[Z
+      61: iconst_3
+      62: iconst_1
+      63: bastore
+      64: iload_1
+      65: getstatic     #19                 // Field FlippysFlyingFrenzy.b:[I
+      68: invokestatic  #29                 // Method FlippysFlyingFrenzy.a:(I[I)Z
+      71: ifeq          80
+      74: getstatic     #15                 // Field a:[Z
+      77: iconst_4
+      78: iconst_1
+      79: bastore
+      80: iload_1
+      81: getstatic     #21                 // Field FlippysFlyingFrenzy.c:[I
+      84: invokestatic  #29                 // Method FlippysFlyingFrenzy.a:(I[I)Z
+      87: ifeq          96
+      90: getstatic     #15                 // Field a:[Z
+      93: iconst_5
+      94: iconst_1
+      95: bastore
+      96: iload_1
+      97: getstatic     #22                 // Field FlippysFlyingFrenzy.d:[I
+     100: invokestatic  #29                 // Method FlippysFlyingFrenzy.a:(I[I)Z
+     103: ifeq          113
+     106: getstatic     #15                 // Field a:[Z
+     109: bipush        6
+     111: iconst_1
+     112: bastore
+     113: iconst_0
+     114: istore_3
+     115: iload_3
+     116: getstatic     #15                 // Field a:[Z
+     119: arraylength
+     120: if_icmpge     139
+     123: getstatic     #20                 // Field b:[Z
+     126: iload_3
+     127: getstatic     #15                 // Field a:[Z
+     130: iload_3
+     131: baload
+     132: bastore
+     133: iinc          3, 1
+     136: goto          115
+     139: getstatic     #13                 // Field FlippysFlyingFrenzy.a:Lg;
+     142: ifnull        153
+     145: getstatic     #13                 // Field FlippysFlyingFrenzy.a:Lg;
+     148: iload_1
+     149: invokevirtual #30                 // Method g.a:(I)V
+     152: return
+     153: return
+
+  public final void keyReleased(int);
+    descriptor: (I)V
+    Code:
+       0: iload_1
+       1: getstatic     #23                 // Field FlippysFlyingFrenzy.e:[I
+       4: invokestatic  #29                 // Method FlippysFlyingFrenzy.a:(I[I)Z
+       7: ifeq          16
+      10: getstatic     #15                 // Field a:[Z
+      13: iconst_0
+      14: iconst_0
+      15: bastore
+      16: iload_1
+      17: getstatic     #24                 // Field FlippysFlyingFrenzy.f:[I
+      20: invokestatic  #29                 // Method FlippysFlyingFrenzy.a:(I[I)Z
+      23: ifeq          32
+      26: getstatic     #15                 // Field a:[Z
+      29: iconst_1
+      30: iconst_0
+      31: bastore
+      32: iload_1
+      33: getstatic     #25                 // Field FlippysFlyingFrenzy.g:[I
+      36: invokestatic  #29                 // Method FlippysFlyingFrenzy.a:(I[I)Z
+      39: ifeq          48
+      42: getstatic     #15                 // Field a:[Z
+      45: iconst_2
+      46: iconst_0
+      47: bastore
+      48: iload_1
+      49: getstatic     #16                 // Field FlippysFlyingFrenzy.a:[I
+      52: invokestatic  #29                 // Method FlippysFlyingFrenzy.a:(I[I)Z
+      55: ifeq          64
+      58: getstatic     #15                 // Field a:[Z
+      61: iconst_3
+      62: iconst_0
+      63: bastore
+      64: iload_1
+      65: getstatic     #19                 // Field FlippysFlyingFrenzy.b:[I
+      68: invokestatic  #29                 // Method FlippysFlyingFrenzy.a:(I[I)Z
+      71: ifeq          80
+      74: getstatic     #15                 // Field a:[Z
+      77: iconst_4
+      78: iconst_0
+      79: bastore
+      80: iload_1
+      81: getstatic     #21                 // Field FlippysFlyingFrenzy.c:[I
+      84: invokestatic  #29                 // Method FlippysFlyingFrenzy.a:(I[I)Z
+      87: ifeq          96
+      90: getstatic     #15                 // Field a:[Z
+      93: iconst_5
+      94: iconst_0
+      95: bastore
+      96: iload_1
+      97: getstatic     #22                 // Field FlippysFlyingFrenzy.d:[I
+     100: invokestatic  #29                 // Method FlippysFlyingFrenzy.a:(I[I)Z
+     103: ifeq          113
+     106: getstatic     #15                 // Field a:[Z
+     109: bipush        6
+     111: iconst_0
+     112: bastore
+     113: return
+
+  public static void c();
+    descriptor: ()V
+    Code:
+       0: iconst_0
+       1: istore_0
+       2: iload_0
+       3: getstatic     #20                 // Field b:[Z
+       6: arraylength
+       7: if_icmpge     22
+      10: getstatic     #20                 // Field b:[Z
+      13: iload_0
+      14: iconst_0
+      15: bastore
+      16: iinc          0, 1
+      19: goto          2
+      22: return
+
+  public static {};
+    descriptor: ()V
+    Code:
+       0: bipush        10
+       2: newarray       boolean
+       4: dup
+       5: iconst_0
+       6: iconst_0
+       7: bastore
+       8: dup
+       9: iconst_1
+      10: iconst_0
+      11: bastore
+      12: dup
+      13: iconst_2
+      14: iconst_0
+      15: bastore
+      16: dup
+      17: iconst_3
+      18: iconst_0
+      19: bastore
+      20: dup
+      21: iconst_4
+      22: iconst_0
+      23: bastore
+      24: dup
+      25: iconst_5
+      26: iconst_0
+      27: bastore
+      28: dup
+      29: bipush        6
+      31: iconst_0
+      32: bastore
+      33: dup
+      34: bipush        7
+      36: iconst_0
+      37: bastore
+      38: dup
+      39: bipush        8
+      41: iconst_0
+      42: bastore
+      43: dup
+      44: bipush        9
+      46: iconst_0
+      47: bastore
+      48: putstatic     #15                 // Field a:[Z
+      51: bipush        10
+      53: newarray       boolean
+      55: dup
+      56: iconst_0
+      57: iconst_0
+      58: bastore
+      59: dup
+      60: iconst_1
+      61: iconst_0
+      62: bastore
+      63: dup
+      64: iconst_2
+      65: iconst_0
+      66: bastore
+      67: dup
+      68: iconst_3
+      69: iconst_0
+      70: bastore
+      71: dup
+      72: iconst_4
+      73: iconst_0
+      74: bastore
+      75: dup
+      76: iconst_5
+      77: iconst_0
+      78: bastore
+      79: dup
+      80: bipush        6
+      82: iconst_0
+      83: bastore
+      84: dup
+      85: bipush        7
+      87: iconst_0
+      88: bastore
+      89: dup
+      90: bipush        8
+      92: iconst_0
+      93: bastore
+      94: dup
+      95: bipush        9
+      97: iconst_0
+      98: bastore
+      99: putstatic     #20                 // Field b:[Z
+     102: return
+}

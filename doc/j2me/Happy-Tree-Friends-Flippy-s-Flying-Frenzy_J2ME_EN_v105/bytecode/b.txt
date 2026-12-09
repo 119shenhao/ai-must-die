@@ -1,0 +1,272 @@
+public final class b {
+  public static javax.microedition.media.Player a;
+    descriptor: Ljavax/microedition/media/Player;
+
+  public static javax.microedition.media.Player[] a;
+    descriptor: [Ljavax/microedition/media/Player;
+
+  public static void a();
+    descriptor: ()V
+    Code:
+       0: getstatic     #13                 // Field a:[Ljavax/microedition/media/Player;
+       3: iconst_0
+       4: aaload
+       5: invokeinterface #36,  1           // InterfaceMethod javax/microedition/media/Player.stop:()V
+      10: getstatic     #13                 // Field a:[Ljavax/microedition/media/Player;
+      13: iconst_0
+      14: aaload
+      15: invokeinterface #31,  1           // InterfaceMethod javax/microedition/media/Player.deallocate:()V
+      20: getstatic     #13                 // Field a:[Ljavax/microedition/media/Player;
+      23: iconst_0
+      24: aaload
+      25: invokeinterface #30,  1           // InterfaceMethod javax/microedition/media/Player.close:()V
+      30: getstatic     #13                 // Field a:[Ljavax/microedition/media/Player;
+      33: iconst_0
+      34: aconst_null
+      35: aastore
+      36: invokestatic  #24                 // Method java/lang/System.gc:()V
+      39: aconst_null
+      40: astore_0
+      41: ldc           #37                 // String
+      43: invokevirtual #25                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+      46: ldc           #47                 // String /res/sfx/trap.amr
+      48: invokevirtual #26                 // Method java/lang/Class.getResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;
+      51: dup
+      52: astore_0
+      53: ifnull        91
+      56: getstatic     #13                 // Field a:[Ljavax/microedition/media/Player;
+      59: iconst_0
+      60: aload_0
+      61: ldc           #51                 // String audio/AMR
+      63: invokestatic  #23                 // Method javax/microedition/media/Manager.createPlayer:(Ljava/io/InputStream;Ljava/lang/String;)Ljavax/microedition/media/Player;
+      66: aastore
+      67: getstatic     #13                 // Field a:[Ljavax/microedition/media/Player;
+      70: iconst_0
+      71: aaload
+      72: invokeinterface #34,  1           // InterfaceMethod javax/microedition/media/Player.realize:()V
+      77: getstatic     #13                 // Field a:[Ljavax/microedition/media/Player;
+      80: iconst_0
+      81: aaload
+      82: invokeinterface #33,  1           // InterfaceMethod javax/microedition/media/Player.prefetch:()V
+      87: aload_0
+      88: invokevirtual #22                 // Method java/io/InputStream.close:()V
+      91: return
+      92: pop
+      93: return
+    Exception table:
+       from    to  target type
+           0    91    92   Class java/lang/Exception
+
+  public static boolean a();
+    descriptor: ()Z
+    Code:
+       0: getstatic     #15                 // Field java/lang/System.out:Ljava/io/PrintStream;
+       3: ldc           #49                 // String LOAD AMR
+       5: invokevirtual #28                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+       8: aconst_null
+       9: astore_0
+      10: iconst_0
+      11: istore_1
+      12: iload_1
+      13: getstatic     #13                 // Field a:[Ljavax/microedition/media/Player;
+      16: arraylength
+      17: if_icmpge     295
+      20: getstatic     #15                 // Field java/lang/System.out:Ljava/io/PrintStream;
+      23: new           #8                  // class java/lang/StringBuffer
+      26: dup
+      27: invokespecial #16                 // Method java/lang/StringBuffer."<init>":()V
+      30: ldc           #50                 // String amr no:
+      32: invokevirtual #19                 // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+      35: iload_1
+      36: invokevirtual #20                 // Method java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;
+      39: invokevirtual #29                 // Method java/lang/StringBuffer.toString:()Ljava/lang/String;
+      42: invokevirtual #28                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+      45: iload_1
+      46: ifne          60
+      49: ldc           #37                 // String
+      51: invokevirtual #25                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+      54: ldc           #46                 // String /res/sfx/title.mid
+      56: invokevirtual #26                 // Method java/lang/Class.getResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;
+      59: astore_0
+      60: iload_1
+      61: iconst_1
+      62: if_icmpne     76
+      65: ldc           #37                 // String
+      67: invokevirtual #25                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+      70: ldc           #41                 // String /res/sfx/metal01.amr
+      72: invokevirtual #26                 // Method java/lang/Class.getResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;
+      75: astore_0
+      76: iload_1
+      77: iconst_2
+      78: if_icmpne     92
+      81: ldc           #37                 // String
+      83: invokevirtual #25                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+      86: ldc           #45                 // String /res/sfx/splash.amr
+      88: invokevirtual #26                 // Method java/lang/Class.getResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;
+      91: astore_0
+      92: iload_1
+      93: iconst_3
+      94: if_icmpne     108
+      97: ldc           #37                 // String
+      99: invokevirtual #25                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+     102: ldc           #44                 // String /res/sfx/smash01.amr
+     104: invokevirtual #26                 // Method java/lang/Class.getResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;
+     107: astore_0
+     108: iload_1
+     109: iconst_4
+     110: if_icmpne     124
+     113: ldc           #37                 // String
+     115: invokevirtual #25                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+     118: ldc           #42                 // String /res/sfx/oooaaahh.amr
+     120: invokevirtual #26                 // Method java/lang/Class.getResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;
+     123: astore_0
+     124: iload_1
+     125: iconst_5
+     126: if_icmpne     140
+     129: ldc           #37                 // String
+     131: invokevirtual #25                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+     134: ldc           #40                 // String /res/sfx/giggle02.amr
+     136: invokevirtual #26                 // Method java/lang/Class.getResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;
+     139: astore_0
+     140: iload_1
+     141: bipush        6
+     143: if_icmpne     157
+     146: ldc           #37                 // String
+     148: invokevirtual #25                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+     151: ldc           #39                 // String /res/sfx/explosion.amr
+     153: invokevirtual #26                 // Method java/lang/Class.getResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;
+     156: astore_0
+     157: iload_1
+     158: bipush        7
+     160: if_icmpne     174
+     163: ldc           #37                 // String
+     165: invokevirtual #25                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+     168: ldc           #43                 // String /res/sfx/pling2.amr
+     170: invokevirtual #26                 // Method java/lang/Class.getResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;
+     173: astore_0
+     174: iload_1
+     175: bipush        8
+     177: if_icmpne     191
+     180: ldc           #37                 // String
+     182: invokevirtual #25                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+     185: ldc           #38                 // String /res/sfx/Electric.amr
+     187: invokevirtual #26                 // Method java/lang/Class.getResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;
+     190: astore_0
+     191: iload_1
+     192: ifeq          213
+     195: aload_0
+     196: ifnull        228
+     199: getstatic     #13                 // Field a:[Ljavax/microedition/media/Player;
+     202: iload_1
+     203: aload_0
+     204: ldc           #51                 // String audio/AMR
+     206: invokestatic  #23                 // Method javax/microedition/media/Manager.createPlayer:(Ljava/io/InputStream;Ljava/lang/String;)Ljavax/microedition/media/Player;
+     209: aastore
+     210: goto          228
+     213: aload_0
+     214: ifnull        228
+     217: getstatic     #13                 // Field a:[Ljavax/microedition/media/Player;
+     220: iload_1
+     221: aload_0
+     222: ldc           #52                 // String audio/midi
+     224: invokestatic  #23                 // Method javax/microedition/media/Manager.createPlayer:(Ljava/io/InputStream;Ljava/lang/String;)Ljavax/microedition/media/Player;
+     227: aastore
+     228: getstatic     #13                 // Field a:[Ljavax/microedition/media/Player;
+     231: iload_1
+     232: aaload
+     233: ifnull        289
+     236: getstatic     #13                 // Field a:[Ljavax/microedition/media/Player;
+     239: iload_1
+     240: aaload
+     241: invokeinterface #34,  1           // InterfaceMethod javax/microedition/media/Player.realize:()V
+     246: getstatic     #13                 // Field a:[Ljavax/microedition/media/Player;
+     249: iload_1
+     250: aaload
+     251: invokeinterface #33,  1           // InterfaceMethod javax/microedition/media/Player.prefetch:()V
+     256: getstatic     #15                 // Field java/lang/System.out:Ljava/io/PrintStream;
+     259: new           #8                  // class java/lang/StringBuffer
+     262: dup
+     263: invokespecial #16                 // Method java/lang/StringBuffer."<init>":()V
+     266: ldc           #53                 // String jingle:
+     268: invokevirtual #19                 // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+     271: getstatic     #13                 // Field a:[Ljavax/microedition/media/Player;
+     274: iload_1
+     275: aaload
+     276: invokevirtual #21                 // Method java/lang/StringBuffer.append:(Ljava/lang/Object;)Ljava/lang/StringBuffer;
+     279: invokevirtual #29                 // Method java/lang/StringBuffer.toString:()Ljava/lang/String;
+     282: invokevirtual #28                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+     285: aload_0
+     286: invokevirtual #22                 // Method java/io/InputStream.close:()V
+     289: iinc          1, 1
+     292: goto          12
+     295: goto          311
+     298: astore_0
+     299: getstatic     #15                 // Field java/lang/System.out:Ljava/io/PrintStream;
+     302: ldc           #48                 // String ERROR!!!!
+     304: invokevirtual #28                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+     307: aload_0
+     308: invokevirtual #27                 // Method java/lang/Throwable.printStackTrace:()V
+     311: iconst_1
+     312: ireturn
+    Exception table:
+       from    to  target type
+           8   295   298   Class java/lang/Exception
+
+  public static boolean a(int);
+    descriptor: (I)Z
+    Code:
+       0: ldc           #54                 // String sound
+       2: invokestatic  #18                 // Method d.a:(Ljava/lang/String;)I
+       5: ifne          10
+       8: iconst_0
+       9: ireturn
+      10: iload_0
+      11: getstatic     #13                 // Field a:[Ljavax/microedition/media/Player;
+      14: arraylength
+      15: if_icmpge     76
+      18: getstatic     #14                 // Field a:Ljavax/microedition/media/Player;
+      21: ifnull        40
+      24: getstatic     #14                 // Field a:Ljavax/microedition/media/Player;
+      27: invokeinterface #32,  1           // InterfaceMethod javax/microedition/media/Player.getState:()I
+      32: sipush        400
+      35: if_icmpne     40
+      38: iconst_0
+      39: ireturn
+      40: getstatic     #13                 // Field a:[Ljavax/microedition/media/Player;
+      43: iload_0
+      44: aaload
+      45: invokeinterface #36,  1           // InterfaceMethod javax/microedition/media/Player.stop:()V
+      50: getstatic     #13                 // Field a:[Ljavax/microedition/media/Player;
+      53: iload_0
+      54: aaload
+      55: invokeinterface #35,  1           // InterfaceMethod javax/microedition/media/Player.start:()V
+      60: getstatic     #13                 // Field a:[Ljavax/microedition/media/Player;
+      63: iload_0
+      64: aaload
+      65: putstatic     #14                 // Field a:Ljavax/microedition/media/Player;
+      68: goto          76
+      71: dup
+      72: astore_1
+      73: invokevirtual #27                 // Method java/lang/Throwable.printStackTrace:()V
+      76: iconst_1
+      77: ireturn
+    Exception table:
+       from    to  target type
+          18    39    71   Class java/lang/Exception
+          40    68    71   Class java/lang/Exception
+
+  public b();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #17                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static {};
+    descriptor: ()V
+    Code:
+       0: bipush        9
+       2: anewarray     #12                 // class javax/microedition/media/Player
+       5: putstatic     #13                 // Field a:[Ljavax/microedition/media/Player;
+       8: return
+}

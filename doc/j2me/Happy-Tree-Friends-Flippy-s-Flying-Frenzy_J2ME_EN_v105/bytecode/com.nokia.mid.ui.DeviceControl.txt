@@ -1,0 +1,53 @@
+Compiled from "DeviceControl.java"
+public abstract class com.nokia.mid.ui.DeviceControl {
+  public com.nokia.mid.ui.DeviceControl();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+    LineNumberTable:
+      line 11: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       5     0  this   Lcom/nokia/mid/ui/DeviceControl;
+
+  public static void setLights(int, int);
+    descriptor: (II)V
+    Code:
+       0: return
+    LineNumberTable:
+      line 17: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       1     0   num   I
+          0       1     1 level   I
+
+  public static void flashLights(long);
+    descriptor: (J)V
+    Code:
+       0: return
+    LineNumberTable:
+      line 20: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       1     0 duration   J
+
+  public static void startVibra(int, long);
+    descriptor: (IJ)V
+    Code:
+       0: return
+    LineNumberTable:
+      line 22: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       1     0  freq   I
+          0       1     1 duration   J
+
+  public static void stopVibra();
+    descriptor: ()V
+    Code:
+       0: return
+    LineNumberTable:
+      line 24: 0
+}

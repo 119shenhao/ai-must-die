@@ -1,0 +1,281 @@
+public final class c {
+  public int a;
+    descriptor: I
+
+  public int b;
+    descriptor: I
+
+  public int c;
+    descriptor: I
+
+  public int d;
+    descriptor: I
+
+  public int e;
+    descriptor: I
+
+  public int f;
+    descriptor: I
+
+  public int g;
+    descriptor: I
+
+  public int h;
+    descriptor: I
+
+  public int i;
+    descriptor: I
+
+  public int j;
+    descriptor: I
+
+  public int k;
+    descriptor: I
+
+  public int l;
+    descriptor: I
+
+  public byte a;
+    descriptor: B
+
+  public boolean a;
+    descriptor: Z
+
+  public byte b;
+    descriptor: B
+
+  public boolean b;
+    descriptor: Z
+
+  public boolean c;
+    descriptor: Z
+
+  public int[] a;
+    descriptor: [I
+
+  public int m;
+    descriptor: I
+
+  public int n;
+    descriptor: I
+
+  public int o;
+    descriptor: I
+
+  public int p;
+    descriptor: I
+
+  public int q;
+    descriptor: I
+
+  public int r;
+    descriptor: I
+
+  public c();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: iconst_0
+       2: iconst_0
+       3: iconst_0
+       4: iconst_0
+       5: invokespecial #22                 // Method "<init>":(IIII)V
+       8: return
+
+  public c(int, int, int, int);
+    descriptor: (IIII)V
+    Code:
+       0: aload_0
+       1: invokespecial #23                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: iconst_1
+       6: putfield      #4                  // Field a:Z
+       9: aload_0
+      10: iconst_0
+      11: putfield      #6                  // Field b:B
+      14: aload_0
+      15: iconst_0
+      16: putfield      #7                  // Field b:Z
+      19: aload_0
+      20: iconst_0
+      21: putfield      #9                  // Field c:Z
+      24: aload_0
+      25: iconst_m1
+      26: putfield      #17                 // Field n:I
+      29: aload_0
+      30: iconst_m1
+      31: putfield      #18                 // Field o:I
+      34: aload_0
+      35: bipush        -100
+      37: putfield      #19                 // Field p:I
+      40: aload_0
+      41: iconst_0
+      42: putfield      #20                 // Field q:I
+      45: aload_0
+      46: iconst_0
+      47: putfield      #21                 // Field r:I
+      50: aload_0
+      51: iload_1
+      52: putfield      #3                  // Field a:I
+      55: aload_0
+      56: iload_2
+      57: putfield      #5                  // Field b:I
+      60: aload_0
+      61: iload_3
+      62: putfield      #8                  // Field c:I
+      65: aload_0
+      66: iload         4
+      68: putfield      #10                 // Field d:I
+      71: aload_0
+      72: iload_1
+      73: putfield      #11                 // Field e:I
+      76: aload_0
+      77: iload_2
+      78: putfield      #12                 // Field f:I
+      81: aload_0
+      82: iload_3
+      83: putfield      #15                 // Field i:I
+      86: aload_0
+      87: iload         4
+      89: putfield      #16                 // Field j:I
+      92: aload_0
+      93: iload_1
+      94: putfield      #13                 // Field g:I
+      97: aload_0
+      98: iload_2
+      99: putfield      #14                 // Field h:I
+     102: aload_0
+     103: iconst_1
+     104: putfield      #4                  // Field a:Z
+     107: return
+
+  public c(int, int);
+    descriptor: (II)V
+    Code:
+       0: aload_0
+       1: iconst_0
+       2: iconst_0
+       3: iload_1
+       4: iload_2
+       5: invokespecial #22                 // Method "<init>":(IIII)V
+       8: return
+
+  public final boolean a(int, int);
+    descriptor: (II)Z
+    Code:
+       0: aload_0
+       1: iload_1
+       2: iload_2
+       3: invokespecial #24                 // Method b:(II)Z
+       6: ireturn
+
+  private boolean b(int, int);
+    descriptor: (II)Z
+    Code:
+       0: iload_1
+       1: aload_0
+       2: getfield      #3                  // Field a:I
+       5: if_icmplt     44
+       8: iload_1
+       9: aload_0
+      10: getfield      #3                  // Field a:I
+      13: isub
+      14: aload_0
+      15: getfield      #8                  // Field c:I
+      18: if_icmpge     44
+      21: iload_2
+      22: aload_0
+      23: getfield      #5                  // Field b:I
+      26: if_icmplt     44
+      29: iload_2
+      30: aload_0
+      31: getfield      #5                  // Field b:I
+      34: isub
+      35: aload_0
+      36: getfield      #10                 // Field d:I
+      39: if_icmpge     44
+      42: iconst_1
+      43: ireturn
+      44: iconst_0
+      45: ireturn
+
+  public final boolean a(c);
+    descriptor: (Lc;)Z
+    Code:
+       0: aload_1
+       1: getfield      #3                  // Field a:I
+       4: aload_1
+       5: getfield      #8                  // Field c:I
+       8: iadd
+       9: aload_0
+      10: getfield      #3                  // Field a:I
+      13: if_icmple     66
+      16: aload_1
+      17: getfield      #5                  // Field b:I
+      20: aload_1
+      21: getfield      #10                 // Field d:I
+      24: iadd
+      25: aload_0
+      26: getfield      #5                  // Field b:I
+      29: if_icmple     66
+      32: aload_1
+      33: getfield      #3                  // Field a:I
+      36: aload_0
+      37: getfield      #3                  // Field a:I
+      40: aload_0
+      41: getfield      #8                  // Field c:I
+      44: iadd
+      45: if_icmpge     66
+      48: aload_1
+      49: getfield      #5                  // Field b:I
+      52: aload_0
+      53: getfield      #5                  // Field b:I
+      56: aload_0
+      57: getfield      #10                 // Field d:I
+      60: iadd
+      61: if_icmpge     66
+      64: iconst_1
+      65: ireturn
+      66: iconst_0
+      67: ireturn
+
+  public final boolean b(c);
+    descriptor: (Lc;)Z
+    Code:
+       0: aload_1
+       1: getfield      #3                  // Field a:I
+       4: aload_1
+       5: getfield      #8                  // Field c:I
+       8: iadd
+       9: aload_0
+      10: getfield      #11                 // Field e:I
+      13: if_icmple     66
+      16: aload_1
+      17: getfield      #5                  // Field b:I
+      20: aload_1
+      21: getfield      #10                 // Field d:I
+      24: iadd
+      25: aload_0
+      26: getfield      #12                 // Field f:I
+      29: if_icmple     66
+      32: aload_1
+      33: getfield      #3                  // Field a:I
+      36: aload_0
+      37: getfield      #11                 // Field e:I
+      40: aload_0
+      41: getfield      #15                 // Field i:I
+      44: iadd
+      45: if_icmpge     66
+      48: aload_1
+      49: getfield      #5                  // Field b:I
+      52: aload_0
+      53: getfield      #12                 // Field f:I
+      56: aload_0
+      57: getfield      #16                 // Field j:I
+      60: iadd
+      61: if_icmpge     66
+      64: iconst_1
+      65: ireturn
+      66: iconst_0
+      67: ireturn
+}

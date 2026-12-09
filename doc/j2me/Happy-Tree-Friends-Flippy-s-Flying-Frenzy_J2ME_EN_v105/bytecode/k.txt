@@ -1,0 +1,2597 @@
+public final class k {
+  private static int a;
+    descriptor: I
+
+  public static FlippysFlyingFrenzy a;
+    descriptor: LFlippysFlyingFrenzy;
+
+  public static a[] a;
+    descriptor: [La;
+
+  public static java.lang.String[][] a;
+    descriptor: [[Ljava/lang/String;
+
+  private static java.lang.String[] a;
+    descriptor: [Ljava/lang/String;
+
+  private static int b;
+    descriptor: I
+
+  private static int c;
+    descriptor: I
+
+  public static short[] a;
+    descriptor: [S
+
+  public k();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #43                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  private static int a(byte);
+    descriptor: (B)I
+    Code:
+       0: iload_0
+       1: ifge          10
+       4: iload_0
+       5: sipush        256
+       8: iadd
+       9: ireturn
+      10: iload_0
+      11: ireturn
+
+  public static void a(int);
+    descriptor: (I)V
+    Code:
+       0: aconst_null
+       1: putstatic     #24                 // Field a:[La;
+       4: invokestatic  #62                 // Method java/lang/System.gc:()V
+       7: getstatic     #25                 // Field a:[[Ljava/lang/String;
+      10: iload_0
+      11: aaload
+      12: putstatic     #26                 // Field a:[Ljava/lang/String;
+      15: getstatic     #26                 // Field a:[Ljava/lang/String;
+      18: arraylength
+      19: anewarray     #3                  // class a
+      22: putstatic     #24                 // Field a:[La;
+      25: iconst_5
+      26: anewarray     #15                 // class java/lang/String
+      29: dup
+      30: iconst_0
+      31: ldc           #82                 // String /res/intro.dat
+      33: aastore
+      34: dup
+      35: iconst_1
+      36: ldc           #81                 // String /res/ingame.dat
+      38: aastore
+      39: dup
+      40: iconst_2
+      41: ldc           #80                 // String /res/giggles.dat
+      43: aastore
+      44: dup
+      45: iconst_3
+      46: ldc           #79                 // String /res/cuddles.dat
+      48: aastore
+      49: dup
+      50: iconst_4
+      51: ldc           #83                 // String /res/toothy.dat
+      53: aastore
+      54: astore_1
+      55: ldc           #76                 // String
+      57: invokevirtual #63                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+      60: aload_1
+      61: iload_0
+      62: aaload
+      63: invokevirtual #66                 // Method java/lang/Class.getResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;
+      66: astore_2
+      67: new           #8                  // class java/io/DataInputStream
+      70: dup
+      71: aload_2
+      72: invokespecial #44                 // Method java/io/DataInputStream."<init>":(Ljava/io/InputStream;)V
+      75: astore_3
+      76: bipush        8
+      78: newarray       byte
+      80: astore        7
+      82: aconst_null
+      83: astore        8
+      85: iconst_0
+      86: istore        9
+      88: iload         9
+      90: getstatic     #26                 // Field a:[Ljava/lang/String;
+      93: arraylength
+      94: if_icmpge     395
+      97: getstatic     #27                 // Field FlippysFlyingFrenzy.a:Lg;
+     100: ifnull        139
+     103: getstatic     #36                 // Field FlippysFlyingFrenzy.c:I
+     106: iconst_1
+     107: iadd
+     108: putstatic     #36                 // Field FlippysFlyingFrenzy.c:I
+     111: getstatic     #27                 // Field FlippysFlyingFrenzy.a:Lg;
+     114: dup
+     115: getfield      #28                 // Field g.a:I
+     118: iconst_1
+     119: iadd
+     120: putfield      #28                 // Field g.a:I
+     123: getstatic     #29                 // Field FlippysFlyingFrenzy.a:Li;
+     126: invokevirtual #57                 // Method i.b:()V
+     129: invokestatic  #47                 // Method FlippysFlyingFrenzy.a:()V
+     132: goto          136
+     135: pop
+     136: invokestatic  #75                 // Method java/lang/Thread.yield:()V
+     139: iload_0
+     140: iconst_1
+     141: if_icmplt     180
+     144: getstatic     #30                 // Field FlippysFlyingFrenzy.a:Le;
+     147: dup
+     148: getfield      #42                 // Field e.v:I
+     151: iconst_1
+     152: iadd
+     153: putfield      #42                 // Field e.v:I
+     156: getstatic     #29                 // Field FlippysFlyingFrenzy.a:Li;
+     159: invokevirtual #57                 // Method i.b:()V
+     162: ldc2_w        #205                // long 50l
+     165: invokestatic  #72                 // Method java/lang/Thread.sleep:(J)V
+     168: goto          180
+     171: pop
+     172: getstatic     #41                 // Field java/lang/System.out:Ljava/io/PrintStream;
+     175: ldc           #86                 // String Error during loading
+     177: invokevirtual #68                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+     180: aload_3
+     181: aload         7
+     183: invokestatic  #48                 // Method a:(Ljava/io/DataInputStream;[B)Z
+     186: pop
+     187: aload         7
+     189: iconst_3
+     190: baload
+     191: invokestatic  #49                 // Method a:(B)I
+     194: bipush        17
+     196: if_icmpne     373
+     199: aload         7
+     201: iconst_2
+     202: baload
+     203: invokestatic  #49                 // Method a:(B)I
+     206: istore        6
+     208: aload         7
+     210: iconst_4
+     211: baload
+     212: invokestatic  #49                 // Method a:(B)I
+     215: bipush        8
+     217: ishl
+     218: aload         7
+     220: iconst_5
+     221: baload
+     222: invokestatic  #49                 // Method a:(B)I
+     225: iadd
+     226: istore        4
+     228: aload         7
+     230: bipush        6
+     232: baload
+     233: invokestatic  #49                 // Method a:(B)I
+     236: bipush        8
+     238: ishl
+     239: aload         7
+     241: bipush        7
+     243: baload
+     244: invokestatic  #49                 // Method a:(B)I
+     247: iadd
+     248: istore        5
+     250: new           #3                  // class a
+     253: dup
+     254: invokespecial #45                 // Method a."<init>":()V
+     257: dup
+     258: astore        8
+     260: iload         6
+     262: anewarray     #21                 // class javax/microedition/lcdui/Image
+     265: putfield      #31                 // Field a.a:[Ljavax/microedition/lcdui/Image;
+     268: aload         8
+     270: iload         4
+     272: putfield      #37                 // Field a.c:I
+     275: aload         8
+     277: iload         5
+     279: putfield      #39                 // Field a.d:I
+     282: iconst_0
+     283: istore        10
+     285: iload         10
+     287: iload         6
+     289: if_icmpge     381
+     292: aload_2
+     293: invokevirtual #69                 // Method java/io/InputStream.read:()I
+     296: i2b
+     297: invokestatic  #49                 // Method a:(B)I
+     300: bipush        24
+     302: ishl
+     303: aload_2
+     304: invokevirtual #69                 // Method java/io/InputStream.read:()I
+     307: i2b
+     308: invokestatic  #49                 // Method a:(B)I
+     311: bipush        16
+     313: ishl
+     314: iadd
+     315: aload_2
+     316: invokevirtual #69                 // Method java/io/InputStream.read:()I
+     319: i2b
+     320: invokestatic  #49                 // Method a:(B)I
+     323: bipush        8
+     325: ishl
+     326: iadd
+     327: aload_2
+     328: invokevirtual #69                 // Method java/io/InputStream.read:()I
+     331: i2b
+     332: invokestatic  #49                 // Method a:(B)I
+     335: iadd
+     336: dup
+     337: istore        11
+     339: newarray       byte
+     341: astore        12
+     343: aload_3
+     344: aload         12
+     346: invokestatic  #48                 // Method a:(Ljava/io/DataInputStream;[B)Z
+     349: pop
+     350: aload         8
+     352: getfield      #31                 // Field a.a:[Ljavax/microedition/lcdui/Image;
+     355: iload         10
+     357: aload         12
+     359: iconst_0
+     360: aload         12
+     362: arraylength
+     363: invokestatic  #60                 // Method javax/microedition/lcdui/Image.createImage:([BII)Ljavax/microedition/lcdui/Image;
+     366: aastore
+     367: iinc          10, 1
+     370: goto          285
+     373: getstatic     #41                 // Field java/lang/System.out:Ljava/io/PrintStream;
+     376: ldc           #103                // String Unknown sprite
+     378: invokevirtual #68                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+     381: getstatic     #24                 // Field a:[La;
+     384: iload         9
+     386: aload         8
+     388: aastore
+     389: iinc          9, 1
+     392: goto          88
+     395: aload_3
+     396: invokestatic  #50                 // Method a:(Ljava/io/DataInputStream;)Z
+     399: pop
+     400: return
+     401: dup
+     402: astore_2
+     403: invokevirtual #67                 // Method java/lang/Throwable.printStackTrace:()V
+     406: return
+    Exception table:
+       from    to  target type
+         103   132   135   Class java/lang/Exception
+         162   168   171   Class java/lang/Exception
+          55   400   401   Class java/lang/Exception
+
+  public static a a(java.lang.String);
+    descriptor: (Ljava/lang/String;)La;
+    Code:
+       0: iconst_0
+       1: istore_1
+       2: iload_1
+       3: getstatic     #26                 // Field a:[Ljava/lang/String;
+       6: arraylength
+       7: if_icmpge     31
+      10: aload_0
+      11: getstatic     #26                 // Field a:[Ljava/lang/String;
+      14: iload_1
+      15: aaload
+      16: invokevirtual #61                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      19: ifeq          25
+      22: goto          31
+      25: iinc          1, 1
+      28: goto          2
+      31: iload_1
+      32: getstatic     #26                 // Field a:[Ljava/lang/String;
+      35: arraylength
+      36: if_icmpge     45
+      39: getstatic     #24                 // Field a:[La;
+      42: iload_1
+      43: aaload
+      44: areturn
+      45: getstatic     #41                 // Field java/lang/System.out:Ljava/io/PrintStream;
+      48: new           #16                 // class java/lang/StringBuffer
+      51: dup
+      52: invokespecial #46                 // Method java/lang/StringBuffer."<init>":()V
+      55: aload_0
+      56: invokevirtual #55                 // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+      59: ldc           #77                 // String  not found.
+      61: invokevirtual #55                 // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+      64: invokevirtual #73                 // Method java/lang/StringBuffer.toString:()Ljava/lang/String;
+      67: invokevirtual #68                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+      70: aconst_null
+      71: areturn
+
+  private static java.io.DataInputStream a(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/io/DataInputStream;
+    Code:
+       0: ldc           #76                 // String
+       2: invokevirtual #63                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+       5: new           #16                 // class java/lang/StringBuffer
+       8: dup
+       9: invokespecial #46                 // Method java/lang/StringBuffer."<init>":()V
+      12: ldc           #78                 // String /res/
+      14: invokevirtual #55                 // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+      17: aload_0
+      18: invokevirtual #55                 // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+      21: invokevirtual #73                 // Method java/lang/StringBuffer.toString:()Ljava/lang/String;
+      24: invokevirtual #66                 // Method java/lang/Class.getResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;
+      27: astore_1
+      28: new           #8                  // class java/io/DataInputStream
+      31: dup
+      32: aload_1
+      33: invokespecial #44                 // Method java/io/DataInputStream."<init>":(Ljava/io/InputStream;)V
+      36: areturn
+      37: pop
+      38: aconst_null
+      39: areturn
+    Exception table:
+       from    to  target type
+           0    36    37   Class java/lang/Exception
+
+  private static boolean a(java.io.DataInputStream);
+    descriptor: (Ljava/io/DataInputStream;)Z
+    Code:
+       0: aload_0
+       1: invokevirtual #59                 // Method java/io/DataInputStream.close:()V
+       4: iconst_1
+       5: ireturn
+       6: pop
+       7: iconst_0
+       8: ireturn
+    Exception table:
+       from    to  target type
+           0     5     6   Class java/lang/Exception
+
+  private static boolean a(java.io.DataInputStream, byte[]);
+    descriptor: (Ljava/io/DataInputStream;[B)Z
+    Code:
+       0: iconst_0
+       1: istore_3
+       2: aload_0
+       3: aload_1
+       4: iload_3
+       5: aload_1
+       6: arraylength
+       7: iload_3
+       8: isub
+       9: invokevirtual #70                 // Method java/io/DataInputStream.read:([BII)I
+      12: istore_2
+      13: iload_3
+      14: iload_2
+      15: iadd
+      16: istore_3
+      17: iload_2
+      18: iconst_m1
+      19: if_icmpeq     28
+      22: iload_3
+      23: aload_1
+      24: arraylength
+      25: if_icmplt     2
+      28: iconst_1
+      29: ireturn
+      30: pop
+      31: iconst_0
+      32: ireturn
+    Exception table:
+       from    to  target type
+           2    29    30   Class java/lang/Exception
+
+  public static long a(long);
+    descriptor: (J)J
+    Code:
+       0: lconst_0
+       1: lstore        4
+       3: ldc2_w        #207                // long 1073741824l
+       6: lstore        6
+       8: lload         6
+      10: lconst_0
+      11: lcmp
+      12: ifeq          53
+      15: lload         4
+      17: lload         6
+      19: ladd
+      20: lstore_2
+      21: lload         4
+      23: iconst_1
+      24: lshr
+      25: lstore        4
+      27: lload_2
+      28: lload_0
+      29: lcmp
+      30: ifgt          44
+      33: lload_0
+      34: lload_2
+      35: lsub
+      36: lstore_0
+      37: lload         4
+      39: lload         6
+      41: ladd
+      42: lstore        4
+      44: lload         6
+      46: iconst_2
+      47: lshr
+      48: lstore        6
+      50: goto          8
+      53: lload         4
+      55: lreturn
+
+  public static long b(long);
+    descriptor: (J)J
+    Code:
+       0: lload_0
+       1: iconst_1
+       2: lshr
+       3: lstore_2
+       4: iconst_0
+       5: istore        4
+       7: iload         4
+       9: getstatic     #35                 // Field b:I
+      12: if_icmpge     44
+      15: lload_2
+      16: lconst_0
+      17: lcmp
+      18: ifne          24
+      21: goto          44
+      24: lload_2
+      25: lload_0
+      26: getstatic     #38                 // Field c:I
+      29: iconst_1
+      30: ishl
+      31: lshl
+      32: lload_2
+      33: ldiv
+      34: ladd
+      35: iconst_1
+      36: lshr
+      37: lstore_2
+      38: iinc          4, 1
+      41: goto          7
+      44: lload_2
+      45: lreturn
+
+  public static void a(int, int);
+    descriptor: (II)V
+    Code:
+       0: ldc           #204                // String vibra
+       2: invokestatic  #51                 // Method d.a:(Ljava/lang/String;)I
+       5: ifne          9
+       8: return
+       9: iload_1
+      10: getstatic     #32                 // Field a:I
+      13: isub
+      14: bipush        8
+      16: if_icmple     34
+      19: getstatic     #33                 // Field a:LFlippysFlyingFrenzy;
+      22: invokestatic  #64                 // Method javax/microedition/lcdui/Display.getDisplay:(Ljavax/microedition/midlet/MIDlet;)Ljavax/microedition/lcdui/Display;
+      25: iload_0
+      26: invokevirtual #74                 // Method javax/microedition/lcdui/Display.vibrate:(I)Z
+      29: pop
+      30: iload_1
+      31: putstatic     #32                 // Field a:I
+      34: return
+      35: pop
+      36: return
+    Exception table:
+       from    to  target type
+           9    34    35   Class java/lang/Exception
+
+  private static int a(java.io.DataInputStream) throws java.lang.Exception;
+    descriptor: (Ljava/io/DataInputStream;)I
+    Code:
+       0: iconst_0
+       1: istore_1
+       2: aload_0
+       3: invokevirtual #71                 // Method java/io/DataInputStream.readInt:()I
+       6: istore_1
+       7: goto          13
+      10: dup
+      11: astore_2
+      12: athrow
+      13: iload_1
+      14: ireturn
+    Exception table:
+       from    to  target type
+           2     7    10   Class java/lang/Exception
+
+  public static void b(int) throws java.lang.Exception;
+    descriptor: (I)V
+    Code:
+       0: new           #16                 // class java/lang/StringBuffer
+       3: dup
+       4: invokespecial #46                 // Method java/lang/StringBuffer."<init>":()V
+       7: ldc           #92                 // String REAL-LEVEL
+       9: invokevirtual #55                 // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+      12: iload_0
+      13: invokevirtual #56                 // Method java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;
+      16: invokevirtual #73                 // Method java/lang/StringBuffer.toString:()Ljava/lang/String;
+      19: invokestatic  #52                 // Method a:(Ljava/lang/String;)Ljava/io/DataInputStream;
+      22: dup
+      23: astore_1
+      24: invokestatic  #53                 // Method a:(Ljava/io/DataInputStream;)I
+      27: pop
+      28: aload_1
+      29: invokestatic  #53                 // Method a:(Ljava/io/DataInputStream;)I
+      32: dup
+      33: istore_3
+      34: putstatic     #40                 // Field l.h:I
+      37: aload_1
+      38: invokestatic  #53                 // Method a:(Ljava/io/DataInputStream;)I
+      41: pop
+      42: aload_1
+      43: invokestatic  #53                 // Method a:(Ljava/io/DataInputStream;)I
+      46: pop
+      47: aload_1
+      48: invokestatic  #53                 // Method a:(Ljava/io/DataInputStream;)I
+      51: pop
+      52: aload_1
+      53: invokestatic  #53                 // Method a:(Ljava/io/DataInputStream;)I
+      56: pop
+      57: aload_1
+      58: invokestatic  #53                 // Method a:(Ljava/io/DataInputStream;)I
+      61: pop
+      62: bipush        6
+      64: newarray       int
+      66: astore        10
+      68: iconst_0
+      69: istore        11
+      71: iconst_0
+      72: istore        12
+      74: aload         10
+      76: iload         11
+      78: aload_1
+      79: invokestatic  #53                 // Method a:(Ljava/io/DataInputStream;)I
+      82: iastore
+      83: iload         11
+      85: iconst_1
+      86: if_icmpne     99
+      89: aload         10
+      91: iconst_1
+      92: iaload
+      93: ifge          99
+      96: iconst_1
+      97: istore        12
+      99: iload         12
+     101: ifne          147
+     104: iload         11
+     106: iconst_2
+     107: if_icmpne     147
+     110: aload         10
+     112: iconst_0
+     113: iaload
+     114: bipush        101
+     116: if_icmpne     129
+     119: aload         10
+     121: iconst_1
+     122: iaload
+     123: invokestatic  #58                 // Method l.c:(I)V
+     126: goto          147
+     129: aload         10
+     131: iconst_0
+     132: iaload
+     133: i2b
+     134: aload         10
+     136: iconst_1
+     137: iaload
+     138: aload         10
+     140: iconst_2
+     141: iaload
+     142: iconst_m1
+     143: iconst_m1
+     144: invokestatic  #54                 // Method l.a:(BIIII)V
+     147: iload         12
+     149: ifeq          182
+     152: iload         11
+     154: iconst_5
+     155: if_icmpne     182
+     158: aload         10
+     160: iconst_0
+     161: iaload
+     162: i2b
+     163: aload         10
+     165: iconst_2
+     166: iaload
+     167: aload         10
+     169: iconst_3
+     170: iaload
+     171: aload         10
+     173: iconst_4
+     174: iaload
+     175: aload         10
+     177: iconst_5
+     178: iaload
+     179: invokestatic  #54                 // Method l.a:(BIIII)V
+     182: iinc          11, 1
+     185: iload         12
+     187: ifne          199
+     190: iload         11
+     192: iconst_3
+     193: irem
+     194: istore        11
+     196: goto          206
+     199: iload         11
+     201: bipush        6
+     203: irem
+     204: istore        11
+     206: iload         11
+     208: ifne          214
+     211: iconst_0
+     212: istore        12
+     214: goto          74
+     217: pop
+     218: getstatic     #41                 // Field java/lang/System.out:Ljava/io/PrintStream;
+     221: ldc           #139                // String end of file reached
+     223: invokevirtual #68                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+     226: return
+     227: astore        13
+     229: getstatic     #41                 // Field java/lang/System.out:Ljava/io/PrintStream;
+     232: new           #16                 // class java/lang/StringBuffer
+     235: dup
+     236: invokespecial #46                 // Method java/lang/StringBuffer."<init>":()V
+     239: ldc           #85                 // String ERROR during loading:
+     241: invokevirtual #55                 // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+     244: aload         13
+     246: invokevirtual #65                 // Method java/lang/Throwable.getMessage:()Ljava/lang/String;
+     249: invokevirtual #55                 // Method java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;
+     252: invokevirtual #73                 // Method java/lang/StringBuffer.toString:()Ljava/lang/String;
+     255: invokevirtual #68                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+     258: aload         13
+     260: invokevirtual #67                 // Method java/lang/Throwable.printStackTrace:()V
+     263: goto          74
+    Exception table:
+       from    to  target type
+          74   214   217   Class java/io/EOFException
+          74   214   227   Class java/lang/Exception
+
+  public static {};
+    descriptor: ()V
+    Code:
+       0: iconst_0
+       1: putstatic     #32                 // Field a:I
+       4: aconst_null
+       5: putstatic     #33                 // Field a:LFlippysFlyingFrenzy;
+       8: iconst_5
+       9: anewarray     #2                  // class "[Ljava/lang/String;"
+      12: dup
+      13: iconst_0
+      14: bipush        81
+      16: anewarray     #15                 // class java/lang/String
+      19: dup
+      20: iconst_0
+      21: ldc           #104                // String arrow.kspr
+      23: aastore
+      24: dup
+      25: iconst_1
+      26: ldc           #105                // String baloonBlue.kspr
+      28: aastore
+      29: dup
+      30: iconst_2
+      31: ldc           #106                // String baloonPop.kspr
+      33: aastore
+      34: dup
+      35: iconst_3
+      36: ldc           #107                // String baloonRed.kspr
+      38: aastore
+      39: dup
+      40: iconst_4
+      41: ldc           #108                // String baloonYellow.kspr
+      43: aastore
+      44: dup
+      45: iconst_5
+      46: ldc           #109                // String barbwire.kspr
+      48: aastore
+      49: dup
+      50: bipush        6
+      52: ldc           #110                // String battery.kspr
+      54: aastore
+      55: dup
+      56: bipush        7
+      58: ldc           #111                // String birdie.kspr
+      60: aastore
+      61: dup
+      62: bipush        8
+      64: ldc           #116                // String bubble.kspr
+      66: aastore
+      67: dup
+      68: bipush        9
+      70: ldc           #112                // String border_bot.kspr
+      72: aastore
+      73: dup
+      74: bipush        10
+      76: ldc           #113                // String border_left.kspr
+      78: aastore
+      79: dup
+      80: bipush        11
+      82: ldc           #114                // String border_right.kspr
+      84: aastore
+      85: dup
+      86: bipush        12
+      88: ldc           #115                // String branches.kspr
+      90: aastore
+      91: dup
+      92: bipush        13
+      94: ldc           #84                 // String Bush.kspr
+      96: aastore
+      97: dup
+      98: bipush        14
+     100: ldc           #123                // String clouds.kspr
+     102: aastore
+     103: dup
+     104: bipush        15
+     106: ldc           #124                // String combo_off.kspr
+     108: aastore
+     109: dup
+     110: bipush        16
+     112: ldc           #125                // String combo_on.kspr
+     114: aastore
+     115: dup
+     116: bipush        17
+     118: ldc           #136                // String cuddlesIntro.kspr
+     120: aastore
+     121: dup
+     122: bipush        18
+     124: ldc           #137                // String dust.kspr
+     126: aastore
+     127: dup
+     128: bipush        19
+     130: ldc           #138                // String dynamite.kspr
+     132: aastore
+     133: dup
+     134: bipush        20
+     136: ldc           #140                // String fan.kspr
+     138: aastore
+     139: dup
+     140: bipush        21
+     142: ldc           #141                // String fanblade.kspr
+     144: aastore
+     145: dup
+     146: bipush        22
+     148: ldc           #142                // String feather.kspr
+     150: aastore
+     151: dup
+     152: bipush        23
+     154: ldc           #143                // String fire.kspr
+     156: aastore
+     157: dup
+     158: bipush        24
+     160: ldc           #144                // String firespark.kspr
+     162: aastore
+     163: dup
+     164: bipush        25
+     166: ldc           #145                // String fireworks.kspr
+     168: aastore
+     169: dup
+     170: bipush        26
+     172: ldc           #146                // String flamethrower.kspr
+     174: aastore
+     175: dup
+     176: bipush        27
+     178: ldc           #147                // String flippyBody.kspr
+     180: aastore
+     181: dup
+     182: bipush        28
+     184: ldc           #148                // String flippyFace.kspr
+     186: aastore
+     187: dup
+     188: bipush        29
+     190: ldc           #149                // String flippyHand.kspr
+     192: aastore
+     193: dup
+     194: bipush        30
+     196: ldc           #150                // String flippyHead.kspr
+     198: aastore
+     199: dup
+     200: bipush        31
+     202: ldc           #87                 // String Flower.kspr
+     204: aastore
+     205: dup
+     206: bipush        32
+     208: ldc           #88                 // String FlowerCluster.kspr
+     210: aastore
+     211: dup
+     212: bipush        33
+     214: ldc           #151                // String font.kspr
+     216: aastore
+     217: dup
+     218: bipush        34
+     220: ldc           #162                // String gigglesIntro.kspr
+     222: aastore
+     223: dup
+     224: bipush        35
+     226: ldc           #89                 // String Grenade.kspr
+     228: aastore
+     229: dup
+     230: bipush        36
+     232: ldc           #90                 // String GroundBag.kspr
+     234: aastore
+     235: dup
+     236: bipush        37
+     238: ldc           #91                 // String GroundFront.kspr
+     240: aastore
+     241: dup
+     242: bipush        38
+     244: ldc           #164                // String highscore_erase.kspr
+     246: aastore
+     247: dup
+     248: bipush        39
+     250: ldc           #165                // String highscore_ok.kspr
+     252: aastore
+     253: dup
+     254: bipush        40
+     256: ldc           #166                // String iron.kspr
+     258: aastore
+     259: dup
+     260: bipush        41
+     262: ldc           #167                // String jackhammer.kspr
+     264: aastore
+     265: dup
+     266: bipush        42
+     268: ldc           #168                // String knife.kspr
+     270: aastore
+     271: dup
+     272: bipush        43
+     274: ldc           #169                // String lake.kspr
+     276: aastore
+     277: dup
+     278: bipush        44
+     280: ldc           #170                // String laserGadget.kspr
+     282: aastore
+     283: dup
+     284: bipush        45
+     286: ldc           #171                // String leafClusters.kspr
+     288: aastore
+     289: dup
+     290: bipush        46
+     292: ldc           #172                // String leaves.kspr
+     294: aastore
+     295: dup
+     296: bipush        47
+     298: ldc           #173                // String life.kspr
+     300: aastore
+     301: dup
+     302: bipush        48
+     304: ldc           #174                // String loading.kspr
+     306: aastore
+     307: dup
+     308: bipush        49
+     310: ldc           #175                // String lock_Locked.kspr
+     312: aastore
+     313: dup
+     314: bipush        50
+     316: ldc           #176                // String log.kspr
+     318: aastore
+     319: dup
+     320: bipush        51
+     322: ldc           #177                // String logs.kspr
+     324: aastore
+     325: dup
+     326: bipush        52
+     328: ldc           #178                // String megafon.kspr
+     330: aastore
+     331: dup
+     332: bipush        53
+     334: ldc           #179                // String menuCorner.kspr
+     336: aastore
+     337: dup
+     338: bipush        54
+     340: ldc           #180                // String numbers.kspr
+     342: aastore
+     343: dup
+     344: bipush        55
+     346: ldc           #117                // String button_back.kspr
+     348: aastore
+     349: dup
+     350: bipush        56
+     352: ldc           #118                // String button_close.kspr
+     354: aastore
+     355: dup
+     356: bipush        57
+     358: ldc           #119                // String button_ok.kspr
+     360: aastore
+     361: dup
+     362: bipush        58
+     364: ldc           #181                // String powerline.kspr
+     366: aastore
+     367: dup
+     368: bipush        59
+     370: ldc           #182                // String rock.kspr
+     372: aastore
+     373: dup
+     374: bipush        60
+     376: ldc           #183                // String saw.kspr
+     378: aastore
+     379: dup
+     380: bipush        61
+     382: ldc           #184                // String sign.kspr
+     384: aastore
+     385: dup
+     386: bipush        62
+     388: ldc           #93                 // String Sky.kspr
+     390: aastore
+     391: dup
+     392: bipush        63
+     394: ldc           #185                // String smoke.kspr
+     396: aastore
+     397: dup
+     398: bipush        64
+     400: ldc           #186                // String spikes.kspr
+     402: aastore
+     403: dup
+     404: bipush        65
+     406: ldc           #187                // String talisman.kspr
+     408: aastore
+     409: dup
+     410: bipush        66
+     412: ldc           #188                // String thundercloud.kspr
+     414: aastore
+     415: dup
+     416: bipush        67
+     418: ldc           #199                // String toothyIntro.kspr
+     420: aastore
+     421: dup
+     422: bipush        68
+     424: ldc           #200                // String torch.kspr
+     426: aastore
+     427: dup
+     428: bipush        69
+     430: ldc           #201                // String trap.kspr
+     432: aastore
+     433: dup
+     434: bipush        70
+     436: ldc           #94                 // String Tree01.kspr
+     438: aastore
+     439: dup
+     440: bipush        71
+     442: ldc           #95                 // String Tree02.kspr
+     444: aastore
+     445: dup
+     446: bipush        72
+     448: ldc           #96                 // String Tree03.kspr
+     450: aastore
+     451: dup
+     452: bipush        73
+     454: ldc           #100                // String TreesFarBack01.kspr
+     456: aastore
+     457: dup
+     458: bipush        74
+     460: ldc           #101                // String TreesFarBack02.kspr
+     462: aastore
+     463: dup
+     464: bipush        75
+     466: ldc           #102                // String TreesFarBack03.kspr
+     468: aastore
+     469: dup
+     470: bipush        76
+     472: ldc           #97                 // String TreeTopBack.kspr
+     474: aastore
+     475: dup
+     476: bipush        77
+     478: ldc           #98                 // String TreeTopFront.kspr
+     480: aastore
+     481: dup
+     482: bipush        78
+     484: ldc           #99                 // String TreeTopMid.kspr
+     486: aastore
+     487: dup
+     488: bipush        79
+     490: ldc           #202                // String tripwire.kspr
+     492: aastore
+     493: dup
+     494: bipush        80
+     496: ldc           #203                // String unlock.kspr
+     498: aastore
+     499: aastore
+     500: dup
+     501: iconst_1
+     502: iconst_3
+     503: anewarray     #15                 // class java/lang/String
+     506: dup
+     507: iconst_0
+     508: ldc           #120                // String chopper.kspr
+     510: aastore
+     511: dup
+     512: iconst_1
+     513: ldc           #121                // String chopperFaces.kspr
+     515: aastore
+     516: dup
+     517: iconst_2
+     518: ldc           #122                // String chopperHead.kspr
+     520: aastore
+     521: aastore
+     522: dup
+     523: iconst_2
+     524: bipush        11
+     526: anewarray     #15                 // class java/lang/String
+     529: dup
+     530: iconst_0
+     531: ldc           #152                // String gigglesBody01.kspr
+     533: aastore
+     534: dup
+     535: iconst_1
+     536: ldc           #153                // String gigglesBody02.kspr
+     538: aastore
+     539: dup
+     540: iconst_2
+     541: ldc           #154                // String gigglesBody03.kspr
+     543: aastore
+     544: dup
+     545: iconst_3
+     546: ldc           #155                // String gigglesBody04.kspr
+     548: aastore
+     549: dup
+     550: iconst_4
+     551: ldc           #156                // String gigglesBody05.kspr
+     553: aastore
+     554: dup
+     555: iconst_5
+     556: ldc           #157                // String gigglesHeads01.kspr
+     558: aastore
+     559: dup
+     560: bipush        6
+     562: ldc           #158                // String gigglesHeads02.kspr
+     564: aastore
+     565: dup
+     566: bipush        7
+     568: ldc           #159                // String gigglesHeads03.kspr
+     570: aastore
+     571: dup
+     572: bipush        8
+     574: ldc           #160                // String gigglesHeads04.kspr
+     576: aastore
+     577: dup
+     578: bipush        9
+     580: ldc           #161                // String gigglesHeads05.kspr
+     582: aastore
+     583: dup
+     584: bipush        10
+     586: ldc           #163                // String gore.kspr
+     588: aastore
+     589: aastore
+     590: dup
+     591: iconst_3
+     592: bipush        11
+     594: anewarray     #15                 // class java/lang/String
+     597: dup
+     598: iconst_0
+     599: ldc           #126                // String cuddlesBody01.kspr
+     601: aastore
+     602: dup
+     603: iconst_1
+     604: ldc           #127                // String cuddlesBody02.kspr
+     606: aastore
+     607: dup
+     608: iconst_2
+     609: ldc           #128                // String cuddlesBody03.kspr
+     611: aastore
+     612: dup
+     613: iconst_3
+     614: ldc           #129                // String cuddlesBody04.kspr
+     616: aastore
+     617: dup
+     618: iconst_4
+     619: ldc           #130                // String cuddlesBody05.kspr
+     621: aastore
+     622: dup
+     623: iconst_5
+     624: ldc           #131                // String cuddlesHeads01.kspr
+     626: aastore
+     627: dup
+     628: bipush        6
+     630: ldc           #132                // String cuddlesHeads02.kspr
+     632: aastore
+     633: dup
+     634: bipush        7
+     636: ldc           #133                // String cuddlesHeads03.kspr
+     638: aastore
+     639: dup
+     640: bipush        8
+     642: ldc           #134                // String cuddlesHeads04.kspr
+     644: aastore
+     645: dup
+     646: bipush        9
+     648: ldc           #135                // String cuddlesHeads05.kspr
+     650: aastore
+     651: dup
+     652: bipush        10
+     654: ldc           #163                // String gore.kspr
+     656: aastore
+     657: aastore
+     658: dup
+     659: iconst_4
+     660: bipush        11
+     662: anewarray     #15                 // class java/lang/String
+     665: dup
+     666: iconst_0
+     667: ldc           #189                // String toothyBody01.kspr
+     669: aastore
+     670: dup
+     671: iconst_1
+     672: ldc           #190                // String toothyBody02.kspr
+     674: aastore
+     675: dup
+     676: iconst_2
+     677: ldc           #191                // String toothyBody03.kspr
+     679: aastore
+     680: dup
+     681: iconst_3
+     682: ldc           #192                // String toothyBody04.kspr
+     684: aastore
+     685: dup
+     686: iconst_4
+     687: ldc           #193                // String toothyBody05.kspr
+     689: aastore
+     690: dup
+     691: iconst_5
+     692: ldc           #194                // String toothyHeads01.kspr
+     694: aastore
+     695: dup
+     696: bipush        6
+     698: ldc           #195                // String toothyHeads02.kspr
+     700: aastore
+     701: dup
+     702: bipush        7
+     704: ldc           #196                // String toothyHeads03.kspr
+     706: aastore
+     707: dup
+     708: bipush        8
+     710: ldc           #197                // String toothyHeads04.kspr
+     712: aastore
+     713: dup
+     714: bipush        9
+     716: ldc           #198                // String toothyHeads05.kspr
+     718: aastore
+     719: dup
+     720: bipush        10
+     722: ldc           #163                // String gore.kspr
+     724: aastore
+     725: aastore
+     726: putstatic     #25                 // Field a:[[Ljava/lang/String;
+     729: bipush        8
+     731: putstatic     #35                 // Field b:I
+     734: bipush        32
+     736: putstatic     #38                 // Field c:I
+     739: sipush        360
+     742: newarray       short
+     744: dup
+     745: iconst_0
+     746: iconst_0
+     747: sastore
+     748: dup
+     749: iconst_1
+     750: iconst_4
+     751: sastore
+     752: dup
+     753: iconst_2
+     754: bipush        8
+     756: sastore
+     757: dup
+     758: iconst_3
+     759: bipush        13
+     761: sastore
+     762: dup
+     763: iconst_4
+     764: bipush        17
+     766: sastore
+     767: dup
+     768: iconst_5
+     769: bipush        22
+     771: sastore
+     772: dup
+     773: bipush        6
+     775: bipush        26
+     777: sastore
+     778: dup
+     779: bipush        7
+     781: bipush        31
+     783: sastore
+     784: dup
+     785: bipush        8
+     787: bipush        35
+     789: sastore
+     790: dup
+     791: bipush        9
+     793: bipush        39
+     795: sastore
+     796: dup
+     797: bipush        10
+     799: bipush        44
+     801: sastore
+     802: dup
+     803: bipush        11
+     805: bipush        48
+     807: sastore
+     808: dup
+     809: bipush        12
+     811: bipush        53
+     813: sastore
+     814: dup
+     815: bipush        13
+     817: bipush        57
+     819: sastore
+     820: dup
+     821: bipush        14
+     823: bipush        61
+     825: sastore
+     826: dup
+     827: bipush        15
+     829: bipush        65
+     831: sastore
+     832: dup
+     833: bipush        16
+     835: bipush        70
+     837: sastore
+     838: dup
+     839: bipush        17
+     841: bipush        74
+     843: sastore
+     844: dup
+     845: bipush        18
+     847: bipush        78
+     849: sastore
+     850: dup
+     851: bipush        19
+     853: bipush        83
+     855: sastore
+     856: dup
+     857: bipush        20
+     859: bipush        87
+     861: sastore
+     862: dup
+     863: bipush        21
+     865: bipush        91
+     867: sastore
+     868: dup
+     869: bipush        22
+     871: bipush        95
+     873: sastore
+     874: dup
+     875: bipush        23
+     877: bipush        99
+     879: sastore
+     880: dup
+     881: bipush        24
+     883: bipush        103
+     885: sastore
+     886: dup
+     887: bipush        25
+     889: bipush        107
+     891: sastore
+     892: dup
+     893: bipush        26
+     895: bipush        111
+     897: sastore
+     898: dup
+     899: bipush        27
+     901: bipush        115
+     903: sastore
+     904: dup
+     905: bipush        28
+     907: bipush        119
+     909: sastore
+     910: dup
+     911: bipush        29
+     913: bipush        123
+     915: sastore
+     916: dup
+     917: bipush        30
+     919: bipush        127
+     921: sastore
+     922: dup
+     923: bipush        31
+     925: sipush        131
+     928: sastore
+     929: dup
+     930: bipush        32
+     932: sipush        135
+     935: sastore
+     936: dup
+     937: bipush        33
+     939: sipush        138
+     942: sastore
+     943: dup
+     944: bipush        34
+     946: sipush        142
+     949: sastore
+     950: dup
+     951: bipush        35
+     953: sipush        146
+     956: sastore
+     957: dup
+     958: bipush        36
+     960: sipush        149
+     963: sastore
+     964: dup
+     965: bipush        37
+     967: sipush        153
+     970: sastore
+     971: dup
+     972: bipush        38
+     974: sipush        156
+     977: sastore
+     978: dup
+     979: bipush        39
+     981: sipush        160
+     984: sastore
+     985: dup
+     986: bipush        40
+     988: sipush        163
+     991: sastore
+     992: dup
+     993: bipush        41
+     995: sipush        167
+     998: sastore
+     999: dup
+    1000: bipush        42
+    1002: sipush        170
+    1005: sastore
+    1006: dup
+    1007: bipush        43
+    1009: sipush        173
+    1012: sastore
+    1013: dup
+    1014: bipush        44
+    1016: sipush        177
+    1019: sastore
+    1020: dup
+    1021: bipush        45
+    1023: sipush        180
+    1026: sastore
+    1027: dup
+    1028: bipush        46
+    1030: sipush        183
+    1033: sastore
+    1034: dup
+    1035: bipush        47
+    1037: sipush        186
+    1040: sastore
+    1041: dup
+    1042: bipush        48
+    1044: sipush        189
+    1047: sastore
+    1048: dup
+    1049: bipush        49
+    1051: sipush        192
+    1054: sastore
+    1055: dup
+    1056: bipush        50
+    1058: sipush        195
+    1061: sastore
+    1062: dup
+    1063: bipush        51
+    1065: sipush        198
+    1068: sastore
+    1069: dup
+    1070: bipush        52
+    1072: sipush        200
+    1075: sastore
+    1076: dup
+    1077: bipush        53
+    1079: sipush        203
+    1082: sastore
+    1083: dup
+    1084: bipush        54
+    1086: sipush        206
+    1089: sastore
+    1090: dup
+    1091: bipush        55
+    1093: sipush        208
+    1096: sastore
+    1097: dup
+    1098: bipush        56
+    1100: sipush        211
+    1103: sastore
+    1104: dup
+    1105: bipush        57
+    1107: sipush        213
+    1110: sastore
+    1111: dup
+    1112: bipush        58
+    1114: sipush        216
+    1117: sastore
+    1118: dup
+    1119: bipush        59
+    1121: sipush        218
+    1124: sastore
+    1125: dup
+    1126: bipush        60
+    1128: sipush        220
+    1131: sastore
+    1132: dup
+    1133: bipush        61
+    1135: sipush        223
+    1138: sastore
+    1139: dup
+    1140: bipush        62
+    1142: sipush        225
+    1145: sastore
+    1146: dup
+    1147: bipush        63
+    1149: sipush        227
+    1152: sastore
+    1153: dup
+    1154: bipush        64
+    1156: sipush        229
+    1159: sastore
+    1160: dup
+    1161: bipush        65
+    1163: sipush        231
+    1166: sastore
+    1167: dup
+    1168: bipush        66
+    1170: sipush        232
+    1173: sastore
+    1174: dup
+    1175: bipush        67
+    1177: sipush        234
+    1180: sastore
+    1181: dup
+    1182: bipush        68
+    1184: sipush        236
+    1187: sastore
+    1188: dup
+    1189: bipush        69
+    1191: sipush        238
+    1194: sastore
+    1195: dup
+    1196: bipush        70
+    1198: sipush        239
+    1201: sastore
+    1202: dup
+    1203: bipush        71
+    1205: sipush        241
+    1208: sastore
+    1209: dup
+    1210: bipush        72
+    1212: sipush        242
+    1215: sastore
+    1216: dup
+    1217: bipush        73
+    1219: sipush        243
+    1222: sastore
+    1223: dup
+    1224: bipush        74
+    1226: sipush        245
+    1229: sastore
+    1230: dup
+    1231: bipush        75
+    1233: sipush        246
+    1236: sastore
+    1237: dup
+    1238: bipush        76
+    1240: sipush        247
+    1243: sastore
+    1244: dup
+    1245: bipush        77
+    1247: sipush        248
+    1250: sastore
+    1251: dup
+    1252: bipush        78
+    1254: sipush        249
+    1257: sastore
+    1258: dup
+    1259: bipush        79
+    1261: sipush        250
+    1264: sastore
+    1265: dup
+    1266: bipush        80
+    1268: sipush        251
+    1271: sastore
+    1272: dup
+    1273: bipush        81
+    1275: sipush        251
+    1278: sastore
+    1279: dup
+    1280: bipush        82
+    1282: sipush        252
+    1285: sastore
+    1286: dup
+    1287: bipush        83
+    1289: sipush        253
+    1292: sastore
+    1293: dup
+    1294: bipush        84
+    1296: sipush        253
+    1299: sastore
+    1300: dup
+    1301: bipush        85
+    1303: sipush        254
+    1306: sastore
+    1307: dup
+    1308: bipush        86
+    1310: sipush        254
+    1313: sastore
+    1314: dup
+    1315: bipush        87
+    1317: sipush        254
+    1320: sastore
+    1321: dup
+    1322: bipush        88
+    1324: sipush        254
+    1327: sastore
+    1328: dup
+    1329: bipush        89
+    1331: sipush        254
+    1334: sastore
+    1335: dup
+    1336: bipush        90
+    1338: sipush        255
+    1341: sastore
+    1342: dup
+    1343: bipush        91
+    1345: sipush        254
+    1348: sastore
+    1349: dup
+    1350: bipush        92
+    1352: sipush        254
+    1355: sastore
+    1356: dup
+    1357: bipush        93
+    1359: sipush        254
+    1362: sastore
+    1363: dup
+    1364: bipush        94
+    1366: sipush        254
+    1369: sastore
+    1370: dup
+    1371: bipush        95
+    1373: sipush        254
+    1376: sastore
+    1377: dup
+    1378: bipush        96
+    1380: sipush        253
+    1383: sastore
+    1384: dup
+    1385: bipush        97
+    1387: sipush        253
+    1390: sastore
+    1391: dup
+    1392: bipush        98
+    1394: sipush        252
+    1397: sastore
+    1398: dup
+    1399: bipush        99
+    1401: sipush        251
+    1404: sastore
+    1405: dup
+    1406: bipush        100
+    1408: sipush        251
+    1411: sastore
+    1412: dup
+    1413: bipush        101
+    1415: sipush        250
+    1418: sastore
+    1419: dup
+    1420: bipush        102
+    1422: sipush        249
+    1425: sastore
+    1426: dup
+    1427: bipush        103
+    1429: sipush        248
+    1432: sastore
+    1433: dup
+    1434: bipush        104
+    1436: sipush        247
+    1439: sastore
+    1440: dup
+    1441: bipush        105
+    1443: sipush        246
+    1446: sastore
+    1447: dup
+    1448: bipush        106
+    1450: sipush        245
+    1453: sastore
+    1454: dup
+    1455: bipush        107
+    1457: sipush        243
+    1460: sastore
+    1461: dup
+    1462: bipush        108
+    1464: sipush        242
+    1467: sastore
+    1468: dup
+    1469: bipush        109
+    1471: sipush        241
+    1474: sastore
+    1475: dup
+    1476: bipush        110
+    1478: sipush        239
+    1481: sastore
+    1482: dup
+    1483: bipush        111
+    1485: sipush        238
+    1488: sastore
+    1489: dup
+    1490: bipush        112
+    1492: sipush        236
+    1495: sastore
+    1496: dup
+    1497: bipush        113
+    1499: sipush        234
+    1502: sastore
+    1503: dup
+    1504: bipush        114
+    1506: sipush        232
+    1509: sastore
+    1510: dup
+    1511: bipush        115
+    1513: sipush        231
+    1516: sastore
+    1517: dup
+    1518: bipush        116
+    1520: sipush        229
+    1523: sastore
+    1524: dup
+    1525: bipush        117
+    1527: sipush        227
+    1530: sastore
+    1531: dup
+    1532: bipush        118
+    1534: sipush        225
+    1537: sastore
+    1538: dup
+    1539: bipush        119
+    1541: sipush        223
+    1544: sastore
+    1545: dup
+    1546: bipush        120
+    1548: sipush        220
+    1551: sastore
+    1552: dup
+    1553: bipush        121
+    1555: sipush        218
+    1558: sastore
+    1559: dup
+    1560: bipush        122
+    1562: sipush        216
+    1565: sastore
+    1566: dup
+    1567: bipush        123
+    1569: sipush        213
+    1572: sastore
+    1573: dup
+    1574: bipush        124
+    1576: sipush        211
+    1579: sastore
+    1580: dup
+    1581: bipush        125
+    1583: sipush        208
+    1586: sastore
+    1587: dup
+    1588: bipush        126
+    1590: sipush        206
+    1593: sastore
+    1594: dup
+    1595: bipush        127
+    1597: sipush        203
+    1600: sastore
+    1601: dup
+    1602: sipush        128
+    1605: sipush        200
+    1608: sastore
+    1609: dup
+    1610: sipush        129
+    1613: sipush        198
+    1616: sastore
+    1617: dup
+    1618: sipush        130
+    1621: sipush        195
+    1624: sastore
+    1625: dup
+    1626: sipush        131
+    1629: sipush        192
+    1632: sastore
+    1633: dup
+    1634: sipush        132
+    1637: sipush        189
+    1640: sastore
+    1641: dup
+    1642: sipush        133
+    1645: sipush        186
+    1648: sastore
+    1649: dup
+    1650: sipush        134
+    1653: sipush        183
+    1656: sastore
+    1657: dup
+    1658: sipush        135
+    1661: sipush        180
+    1664: sastore
+    1665: dup
+    1666: sipush        136
+    1669: sipush        177
+    1672: sastore
+    1673: dup
+    1674: sipush        137
+    1677: sipush        173
+    1680: sastore
+    1681: dup
+    1682: sipush        138
+    1685: sipush        170
+    1688: sastore
+    1689: dup
+    1690: sipush        139
+    1693: sipush        167
+    1696: sastore
+    1697: dup
+    1698: sipush        140
+    1701: sipush        163
+    1704: sastore
+    1705: dup
+    1706: sipush        141
+    1709: sipush        160
+    1712: sastore
+    1713: dup
+    1714: sipush        142
+    1717: sipush        156
+    1720: sastore
+    1721: dup
+    1722: sipush        143
+    1725: sipush        153
+    1728: sastore
+    1729: dup
+    1730: sipush        144
+    1733: sipush        149
+    1736: sastore
+    1737: dup
+    1738: sipush        145
+    1741: sipush        146
+    1744: sastore
+    1745: dup
+    1746: sipush        146
+    1749: sipush        142
+    1752: sastore
+    1753: dup
+    1754: sipush        147
+    1757: sipush        138
+    1760: sastore
+    1761: dup
+    1762: sipush        148
+    1765: sipush        135
+    1768: sastore
+    1769: dup
+    1770: sipush        149
+    1773: sipush        131
+    1776: sastore
+    1777: dup
+    1778: sipush        150
+    1781: bipush        127
+    1783: sastore
+    1784: dup
+    1785: sipush        151
+    1788: bipush        123
+    1790: sastore
+    1791: dup
+    1792: sipush        152
+    1795: bipush        119
+    1797: sastore
+    1798: dup
+    1799: sipush        153
+    1802: bipush        115
+    1804: sastore
+    1805: dup
+    1806: sipush        154
+    1809: bipush        111
+    1811: sastore
+    1812: dup
+    1813: sipush        155
+    1816: bipush        107
+    1818: sastore
+    1819: dup
+    1820: sipush        156
+    1823: bipush        103
+    1825: sastore
+    1826: dup
+    1827: sipush        157
+    1830: bipush        99
+    1832: sastore
+    1833: dup
+    1834: sipush        158
+    1837: bipush        95
+    1839: sastore
+    1840: dup
+    1841: sipush        159
+    1844: bipush        91
+    1846: sastore
+    1847: dup
+    1848: sipush        160
+    1851: bipush        87
+    1853: sastore
+    1854: dup
+    1855: sipush        161
+    1858: bipush        83
+    1860: sastore
+    1861: dup
+    1862: sipush        162
+    1865: bipush        78
+    1867: sastore
+    1868: dup
+    1869: sipush        163
+    1872: bipush        74
+    1874: sastore
+    1875: dup
+    1876: sipush        164
+    1879: bipush        70
+    1881: sastore
+    1882: dup
+    1883: sipush        165
+    1886: bipush        65
+    1888: sastore
+    1889: dup
+    1890: sipush        166
+    1893: bipush        61
+    1895: sastore
+    1896: dup
+    1897: sipush        167
+    1900: bipush        57
+    1902: sastore
+    1903: dup
+    1904: sipush        168
+    1907: bipush        53
+    1909: sastore
+    1910: dup
+    1911: sipush        169
+    1914: bipush        48
+    1916: sastore
+    1917: dup
+    1918: sipush        170
+    1921: bipush        44
+    1923: sastore
+    1924: dup
+    1925: sipush        171
+    1928: bipush        39
+    1930: sastore
+    1931: dup
+    1932: sipush        172
+    1935: bipush        35
+    1937: sastore
+    1938: dup
+    1939: sipush        173
+    1942: bipush        31
+    1944: sastore
+    1945: dup
+    1946: sipush        174
+    1949: bipush        26
+    1951: sastore
+    1952: dup
+    1953: sipush        175
+    1956: bipush        22
+    1958: sastore
+    1959: dup
+    1960: sipush        176
+    1963: bipush        17
+    1965: sastore
+    1966: dup
+    1967: sipush        177
+    1970: bipush        13
+    1972: sastore
+    1973: dup
+    1974: sipush        178
+    1977: bipush        8
+    1979: sastore
+    1980: dup
+    1981: sipush        179
+    1984: iconst_4
+    1985: sastore
+    1986: dup
+    1987: sipush        180
+    1990: iconst_0
+    1991: sastore
+    1992: dup
+    1993: sipush        181
+    1996: bipush        -4
+    1998: sastore
+    1999: dup
+    2000: sipush        182
+    2003: bipush        -8
+    2005: sastore
+    2006: dup
+    2007: sipush        183
+    2010: bipush        -13
+    2012: sastore
+    2013: dup
+    2014: sipush        184
+    2017: bipush        -17
+    2019: sastore
+    2020: dup
+    2021: sipush        185
+    2024: bipush        -22
+    2026: sastore
+    2027: dup
+    2028: sipush        186
+    2031: bipush        -26
+    2033: sastore
+    2034: dup
+    2035: sipush        187
+    2038: bipush        -31
+    2040: sastore
+    2041: dup
+    2042: sipush        188
+    2045: bipush        -35
+    2047: sastore
+    2048: dup
+    2049: sipush        189
+    2052: bipush        -39
+    2054: sastore
+    2055: dup
+    2056: sipush        190
+    2059: bipush        -44
+    2061: sastore
+    2062: dup
+    2063: sipush        191
+    2066: bipush        -48
+    2068: sastore
+    2069: dup
+    2070: sipush        192
+    2073: bipush        -53
+    2075: sastore
+    2076: dup
+    2077: sipush        193
+    2080: bipush        -57
+    2082: sastore
+    2083: dup
+    2084: sipush        194
+    2087: bipush        -61
+    2089: sastore
+    2090: dup
+    2091: sipush        195
+    2094: bipush        -65
+    2096: sastore
+    2097: dup
+    2098: sipush        196
+    2101: bipush        -70
+    2103: sastore
+    2104: dup
+    2105: sipush        197
+    2108: bipush        -74
+    2110: sastore
+    2111: dup
+    2112: sipush        198
+    2115: bipush        -78
+    2117: sastore
+    2118: dup
+    2119: sipush        199
+    2122: bipush        -83
+    2124: sastore
+    2125: dup
+    2126: sipush        200
+    2129: bipush        -87
+    2131: sastore
+    2132: dup
+    2133: sipush        201
+    2136: bipush        -91
+    2138: sastore
+    2139: dup
+    2140: sipush        202
+    2143: bipush        -95
+    2145: sastore
+    2146: dup
+    2147: sipush        203
+    2150: bipush        -99
+    2152: sastore
+    2153: dup
+    2154: sipush        204
+    2157: bipush        -103
+    2159: sastore
+    2160: dup
+    2161: sipush        205
+    2164: bipush        -107
+    2166: sastore
+    2167: dup
+    2168: sipush        206
+    2171: bipush        -111
+    2173: sastore
+    2174: dup
+    2175: sipush        207
+    2178: bipush        -115
+    2180: sastore
+    2181: dup
+    2182: sipush        208
+    2185: bipush        -119
+    2187: sastore
+    2188: dup
+    2189: sipush        209
+    2192: bipush        -123
+    2194: sastore
+    2195: dup
+    2196: sipush        210
+    2199: bipush        -127
+    2201: sastore
+    2202: dup
+    2203: sipush        211
+    2206: sipush        -131
+    2209: sastore
+    2210: dup
+    2211: sipush        212
+    2214: sipush        -135
+    2217: sastore
+    2218: dup
+    2219: sipush        213
+    2222: sipush        -138
+    2225: sastore
+    2226: dup
+    2227: sipush        214
+    2230: sipush        -142
+    2233: sastore
+    2234: dup
+    2235: sipush        215
+    2238: sipush        -146
+    2241: sastore
+    2242: dup
+    2243: sipush        216
+    2246: sipush        -149
+    2249: sastore
+    2250: dup
+    2251: sipush        217
+    2254: sipush        -153
+    2257: sastore
+    2258: dup
+    2259: sipush        218
+    2262: sipush        -156
+    2265: sastore
+    2266: dup
+    2267: sipush        219
+    2270: sipush        -160
+    2273: sastore
+    2274: dup
+    2275: sipush        220
+    2278: sipush        -163
+    2281: sastore
+    2282: dup
+    2283: sipush        221
+    2286: sipush        -167
+    2289: sastore
+    2290: dup
+    2291: sipush        222
+    2294: sipush        -170
+    2297: sastore
+    2298: dup
+    2299: sipush        223
+    2302: sipush        -173
+    2305: sastore
+    2306: dup
+    2307: sipush        224
+    2310: sipush        -177
+    2313: sastore
+    2314: dup
+    2315: sipush        225
+    2318: sipush        -180
+    2321: sastore
+    2322: dup
+    2323: sipush        226
+    2326: sipush        -183
+    2329: sastore
+    2330: dup
+    2331: sipush        227
+    2334: sipush        -186
+    2337: sastore
+    2338: dup
+    2339: sipush        228
+    2342: sipush        -189
+    2345: sastore
+    2346: dup
+    2347: sipush        229
+    2350: sipush        -192
+    2353: sastore
+    2354: dup
+    2355: sipush        230
+    2358: sipush        -195
+    2361: sastore
+    2362: dup
+    2363: sipush        231
+    2366: sipush        -198
+    2369: sastore
+    2370: dup
+    2371: sipush        232
+    2374: sipush        -200
+    2377: sastore
+    2378: dup
+    2379: sipush        233
+    2382: sipush        -203
+    2385: sastore
+    2386: dup
+    2387: sipush        234
+    2390: sipush        -206
+    2393: sastore
+    2394: dup
+    2395: sipush        235
+    2398: sipush        -208
+    2401: sastore
+    2402: dup
+    2403: sipush        236
+    2406: sipush        -211
+    2409: sastore
+    2410: dup
+    2411: sipush        237
+    2414: sipush        -213
+    2417: sastore
+    2418: dup
+    2419: sipush        238
+    2422: sipush        -216
+    2425: sastore
+    2426: dup
+    2427: sipush        239
+    2430: sipush        -218
+    2433: sastore
+    2434: dup
+    2435: sipush        240
+    2438: sipush        -220
+    2441: sastore
+    2442: dup
+    2443: sipush        241
+    2446: sipush        -223
+    2449: sastore
+    2450: dup
+    2451: sipush        242
+    2454: sipush        -225
+    2457: sastore
+    2458: dup
+    2459: sipush        243
+    2462: sipush        -227
+    2465: sastore
+    2466: dup
+    2467: sipush        244
+    2470: sipush        -229
+    2473: sastore
+    2474: dup
+    2475: sipush        245
+    2478: sipush        -231
+    2481: sastore
+    2482: dup
+    2483: sipush        246
+    2486: sipush        -232
+    2489: sastore
+    2490: dup
+    2491: sipush        247
+    2494: sipush        -234
+    2497: sastore
+    2498: dup
+    2499: sipush        248
+    2502: sipush        -236
+    2505: sastore
+    2506: dup
+    2507: sipush        249
+    2510: sipush        -238
+    2513: sastore
+    2514: dup
+    2515: sipush        250
+    2518: sipush        -239
+    2521: sastore
+    2522: dup
+    2523: sipush        251
+    2526: sipush        -241
+    2529: sastore
+    2530: dup
+    2531: sipush        252
+    2534: sipush        -242
+    2537: sastore
+    2538: dup
+    2539: sipush        253
+    2542: sipush        -243
+    2545: sastore
+    2546: dup
+    2547: sipush        254
+    2550: sipush        -245
+    2553: sastore
+    2554: dup
+    2555: sipush        255
+    2558: sipush        -246
+    2561: sastore
+    2562: dup
+    2563: sipush        256
+    2566: sipush        -247
+    2569: sastore
+    2570: dup
+    2571: sipush        257
+    2574: sipush        -248
+    2577: sastore
+    2578: dup
+    2579: sipush        258
+    2582: sipush        -249
+    2585: sastore
+    2586: dup
+    2587: sipush        259
+    2590: sipush        -250
+    2593: sastore
+    2594: dup
+    2595: sipush        260
+    2598: sipush        -251
+    2601: sastore
+    2602: dup
+    2603: sipush        261
+    2606: sipush        -251
+    2609: sastore
+    2610: dup
+    2611: sipush        262
+    2614: sipush        -252
+    2617: sastore
+    2618: dup
+    2619: sipush        263
+    2622: sipush        -253
+    2625: sastore
+    2626: dup
+    2627: sipush        264
+    2630: sipush        -253
+    2633: sastore
+    2634: dup
+    2635: sipush        265
+    2638: sipush        -254
+    2641: sastore
+    2642: dup
+    2643: sipush        266
+    2646: sipush        -254
+    2649: sastore
+    2650: dup
+    2651: sipush        267
+    2654: sipush        -254
+    2657: sastore
+    2658: dup
+    2659: sipush        268
+    2662: sipush        -254
+    2665: sastore
+    2666: dup
+    2667: sipush        269
+    2670: sipush        -254
+    2673: sastore
+    2674: dup
+    2675: sipush        270
+    2678: sipush        -255
+    2681: sastore
+    2682: dup
+    2683: sipush        271
+    2686: sipush        -254
+    2689: sastore
+    2690: dup
+    2691: sipush        272
+    2694: sipush        -254
+    2697: sastore
+    2698: dup
+    2699: sipush        273
+    2702: sipush        -254
+    2705: sastore
+    2706: dup
+    2707: sipush        274
+    2710: sipush        -254
+    2713: sastore
+    2714: dup
+    2715: sipush        275
+    2718: sipush        -254
+    2721: sastore
+    2722: dup
+    2723: sipush        276
+    2726: sipush        -253
+    2729: sastore
+    2730: dup
+    2731: sipush        277
+    2734: sipush        -253
+    2737: sastore
+    2738: dup
+    2739: sipush        278
+    2742: sipush        -252
+    2745: sastore
+    2746: dup
+    2747: sipush        279
+    2750: sipush        -251
+    2753: sastore
+    2754: dup
+    2755: sipush        280
+    2758: sipush        -251
+    2761: sastore
+    2762: dup
+    2763: sipush        281
+    2766: sipush        -250
+    2769: sastore
+    2770: dup
+    2771: sipush        282
+    2774: sipush        -249
+    2777: sastore
+    2778: dup
+    2779: sipush        283
+    2782: sipush        -248
+    2785: sastore
+    2786: dup
+    2787: sipush        284
+    2790: sipush        -247
+    2793: sastore
+    2794: dup
+    2795: sipush        285
+    2798: sipush        -246
+    2801: sastore
+    2802: dup
+    2803: sipush        286
+    2806: sipush        -245
+    2809: sastore
+    2810: dup
+    2811: sipush        287
+    2814: sipush        -243
+    2817: sastore
+    2818: dup
+    2819: sipush        288
+    2822: sipush        -242
+    2825: sastore
+    2826: dup
+    2827: sipush        289
+    2830: sipush        -241
+    2833: sastore
+    2834: dup
+    2835: sipush        290
+    2838: sipush        -239
+    2841: sastore
+    2842: dup
+    2843: sipush        291
+    2846: sipush        -238
+    2849: sastore
+    2850: dup
+    2851: sipush        292
+    2854: sipush        -236
+    2857: sastore
+    2858: dup
+    2859: sipush        293
+    2862: sipush        -234
+    2865: sastore
+    2866: dup
+    2867: sipush        294
+    2870: sipush        -232
+    2873: sastore
+    2874: dup
+    2875: sipush        295
+    2878: sipush        -231
+    2881: sastore
+    2882: dup
+    2883: sipush        296
+    2886: sipush        -229
+    2889: sastore
+    2890: dup
+    2891: sipush        297
+    2894: sipush        -227
+    2897: sastore
+    2898: dup
+    2899: sipush        298
+    2902: sipush        -225
+    2905: sastore
+    2906: dup
+    2907: sipush        299
+    2910: sipush        -223
+    2913: sastore
+    2914: dup
+    2915: sipush        300
+    2918: sipush        -220
+    2921: sastore
+    2922: dup
+    2923: sipush        301
+    2926: sipush        -218
+    2929: sastore
+    2930: dup
+    2931: sipush        302
+    2934: sipush        -216
+    2937: sastore
+    2938: dup
+    2939: sipush        303
+    2942: sipush        -213
+    2945: sastore
+    2946: dup
+    2947: sipush        304
+    2950: sipush        -211
+    2953: sastore
+    2954: dup
+    2955: sipush        305
+    2958: sipush        -208
+    2961: sastore
+    2962: dup
+    2963: sipush        306
+    2966: sipush        -206
+    2969: sastore
+    2970: dup
+    2971: sipush        307
+    2974: sipush        -203
+    2977: sastore
+    2978: dup
+    2979: sipush        308
+    2982: sipush        -200
+    2985: sastore
+    2986: dup
+    2987: sipush        309
+    2990: sipush        -198
+    2993: sastore
+    2994: dup
+    2995: sipush        310
+    2998: sipush        -195
+    3001: sastore
+    3002: dup
+    3003: sipush        311
+    3006: sipush        -192
+    3009: sastore
+    3010: dup
+    3011: sipush        312
+    3014: sipush        -189
+    3017: sastore
+    3018: dup
+    3019: sipush        313
+    3022: sipush        -186
+    3025: sastore
+    3026: dup
+    3027: sipush        314
+    3030: sipush        -183
+    3033: sastore
+    3034: dup
+    3035: sipush        315
+    3038: sipush        -180
+    3041: sastore
+    3042: dup
+    3043: sipush        316
+    3046: sipush        -177
+    3049: sastore
+    3050: dup
+    3051: sipush        317
+    3054: sipush        -173
+    3057: sastore
+    3058: dup
+    3059: sipush        318
+    3062: sipush        -170
+    3065: sastore
+    3066: dup
+    3067: sipush        319
+    3070: sipush        -167
+    3073: sastore
+    3074: dup
+    3075: sipush        320
+    3078: sipush        -163
+    3081: sastore
+    3082: dup
+    3083: sipush        321
+    3086: sipush        -160
+    3089: sastore
+    3090: dup
+    3091: sipush        322
+    3094: sipush        -156
+    3097: sastore
+    3098: dup
+    3099: sipush        323
+    3102: sipush        -153
+    3105: sastore
+    3106: dup
+    3107: sipush        324
+    3110: sipush        -149
+    3113: sastore
+    3114: dup
+    3115: sipush        325
+    3118: sipush        -146
+    3121: sastore
+    3122: dup
+    3123: sipush        326
+    3126: sipush        -142
+    3129: sastore
+    3130: dup
+    3131: sipush        327
+    3134: sipush        -138
+    3137: sastore
+    3138: dup
+    3139: sipush        328
+    3142: sipush        -135
+    3145: sastore
+    3146: dup
+    3147: sipush        329
+    3150: sipush        -131
+    3153: sastore
+    3154: dup
+    3155: sipush        330
+    3158: bipush        -127
+    3160: sastore
+    3161: dup
+    3162: sipush        331
+    3165: bipush        -123
+    3167: sastore
+    3168: dup
+    3169: sipush        332
+    3172: bipush        -119
+    3174: sastore
+    3175: dup
+    3176: sipush        333
+    3179: bipush        -115
+    3181: sastore
+    3182: dup
+    3183: sipush        334
+    3186: bipush        -111
+    3188: sastore
+    3189: dup
+    3190: sipush        335
+    3193: bipush        -107
+    3195: sastore
+    3196: dup
+    3197: sipush        336
+    3200: bipush        -103
+    3202: sastore
+    3203: dup
+    3204: sipush        337
+    3207: bipush        -99
+    3209: sastore
+    3210: dup
+    3211: sipush        338
+    3214: bipush        -95
+    3216: sastore
+    3217: dup
+    3218: sipush        339
+    3221: bipush        -91
+    3223: sastore
+    3224: dup
+    3225: sipush        340
+    3228: bipush        -87
+    3230: sastore
+    3231: dup
+    3232: sipush        341
+    3235: bipush        -83
+    3237: sastore
+    3238: dup
+    3239: sipush        342
+    3242: bipush        -78
+    3244: sastore
+    3245: dup
+    3246: sipush        343
+    3249: bipush        -74
+    3251: sastore
+    3252: dup
+    3253: sipush        344
+    3256: bipush        -70
+    3258: sastore
+    3259: dup
+    3260: sipush        345
+    3263: bipush        -65
+    3265: sastore
+    3266: dup
+    3267: sipush        346
+    3270: bipush        -61
+    3272: sastore
+    3273: dup
+    3274: sipush        347
+    3277: bipush        -57
+    3279: sastore
+    3280: dup
+    3281: sipush        348
+    3284: bipush        -53
+    3286: sastore
+    3287: dup
+    3288: sipush        349
+    3291: bipush        -48
+    3293: sastore
+    3294: dup
+    3295: sipush        350
+    3298: bipush        -44
+    3300: sastore
+    3301: dup
+    3302: sipush        351
+    3305: bipush        -39
+    3307: sastore
+    3308: dup
+    3309: sipush        352
+    3312: bipush        -35
+    3314: sastore
+    3315: dup
+    3316: sipush        353
+    3319: bipush        -31
+    3321: sastore
+    3322: dup
+    3323: sipush        354
+    3326: bipush        -26
+    3328: sastore
+    3329: dup
+    3330: sipush        355
+    3333: bipush        -22
+    3335: sastore
+    3336: dup
+    3337: sipush        356
+    3340: bipush        -17
+    3342: sastore
+    3343: dup
+    3344: sipush        357
+    3347: bipush        -13
+    3349: sastore
+    3350: dup
+    3351: sipush        358
+    3354: bipush        -8
+    3356: sastore
+    3357: dup
+    3358: sipush        359
+    3361: bipush        -4
+    3363: sastore
+    3364: putstatic     #34                 // Field a:[S
+    3367: return
+}
