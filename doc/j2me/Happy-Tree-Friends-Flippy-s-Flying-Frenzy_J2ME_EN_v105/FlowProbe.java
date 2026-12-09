@@ -76,6 +76,7 @@ public final class FlowProbe extends SpecialProbe {
           }
         }
         if(ch==0)baseline=sig.toString();else check("character_"+ch+"_identical_motion",baseline.equals(sig.toString()));
+        set(L,"i",null,60*4);
         image("character-"+ch,true);
       }
     }
@@ -127,19 +128,19 @@ public final class FlowProbe extends SpecialProbe {
     call0(E,"c",null);check("final_completion_state",get(E,"m",null)==110);
     soft();check("final_highscore_entry",get(E,"m",null)==109);
     // Write a disposable test leaderboard record using the real writer.
-    call(J,"a",void.class,null,new Class<?>[]{String.class,int.class},"TESTAI",12345);
     Object j=J.getConstructor().newInstance();
-    // The constructor reloads if a store exists; first process starts with clean RMS.
+    // First process starts with clean RMS.
     call(J,"a",void.class,null,new Class<?>[]{String.class,int.class},"TESTAI",12345);
     check("leaderboard_write",(Boolean)call(J,"a",boolean.class,j,new Class<?>[0]));
-    put("levellock1",1);save("levellock1");put("sound",0);save("sound");put("vibra",0);save("vibra");
+    put("levellock1",1);save("levellock1");put("sound",0);save("sound");put("vibra",1);save("vibra");
   }
   public static void restart(Object e){
     if(!Boolean.getBoolean("flow.restart"))return;
     try{
       ClassLoader cl=e.getClass().getClassLoader();D=Class.forName("d",false,cl);J=Class.forName("j",false,cl);
       try(PrintWriter w=new PrintWriter(new FileWriter("restart.csv"),true)){
-        boolean unlock=read("levellock1")==1,sound=read("sound")==0,vibra=read("vibra")==0;
+        java.util.Vector<?> keys=(java.util.Vector<?>)obj(D,"a",java.util.Vector.class,null);
+        boolean unlock=keys.contains("levellock1")&&read("levellock1")==1,sound=keys.contains("sound")&&read("sound")==0,vibra=keys.contains("vibra")&&read("vibra")==1;
         String[] names=(String[])obj(J,"a",String[].class,null),scores=(String[])obj(J,"b",String[].class,null);
         boolean rank=names[0].equals("TESTAI")&&scores[0].equals("12345");
         w.println("unlock,"+unlock);w.println("sound,"+sound);w.println("vibration,"+vibra);w.println("leaderboard,"+rank);

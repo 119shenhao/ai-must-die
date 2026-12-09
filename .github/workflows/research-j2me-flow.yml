@@ -1,5 +1,5 @@
 name: J2ME character, progression and display validation
-# Retry after correcting research-probe compilation.
+# Verify persisted RMS at MIDlet construction, not after UI navigation.
 on:
   workflow_dispatch:
   push:
@@ -64,8 +64,8 @@ jobs:
           needle="if(mode.getInt(null)==0)layout();"
           assert needle in s
           s=s.replace(needle,needle+" FlowProbe.run(h);")
-          s=s.replace('if (!"h".equals(name) && !"l".equals(name)) return null;', 'if (!"h".equals(name) && !"l".equals(name) && !"e".equals(name)) return null;')
-          s=s.replace('final boolean world="l".equals(name);','final boolean world="l".equals(name); final boolean controllerClass="e".equals(name);')
+          s=s.replace('if (!"h".equals(name) && !"l".equals(name)) return null;', 'if (!"h".equals(name) && !"l".equals(name) && !"FlippysFlyingFrenzy".equals(name)) return null;')
+          s=s.replace('final boolean world="l".equals(name);','final boolean world="l".equals(name); final boolean controllerClass="FlippysFlyingFrenzy".equals(name);')
           s=s.replace('if (world ? !(n.equals("e")','if(controllerClass && n.equals("<init>") && desc.equals("()V")) return new MethodVisitor(Opcodes.ASM8,mv) { public void visitInsn(int op) { if(op==Opcodes.RETURN) { super.visitVarInsn(Opcodes.ALOAD,0); super.visitMethodInsn(Opcodes.INVOKESTATIC,"FlowProbe","restart","(Ljava/lang/Object;)V",false); } super.visitInsn(op); } };\n            if(controllerClass)return mv;\n            if (world ? !(n.equals("e")')
           p.write_text(s)
           PY

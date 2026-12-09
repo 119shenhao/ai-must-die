@@ -19,17 +19,7 @@ key q .1
 wait "$pid"
 grep -q FLOW_FIXTURE_FINISHED emulator.log
 # Re-launch with same working directory and RMS. Probe verifies at controller construction.
-timeout 80s java -Dflow.restart=true -Dsun.reflect.inflationThreshold=2147483647 --add-exports java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -javaagent:"${MOTION_AGENT:?}"="$out/restart-motion.csv" -jar "$emulator" "file://$game" "$WIDTH" "$HEIGHT" 2 > restart.log 2>&1 &
-pid=$!
-sleep 12
-if kill -0 "$pid" 2>/dev/null; then
-  win="$(xdotool search --onlyvisible | tail -1)"
-  xdotool windowfocus --sync "$win"
-  xdotool mousemove --window "$win" 120 120 click 1
-  key w 2
-  for i in $(seq 1 8); do key 5 .8; done
-fi
-wait "$pid"
+timeout 50s java -Dflow.restart=true -Dsun.reflect.inflationThreshold=2147483647 --add-exports java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -javaagent:"${MOTION_AGENT:?}"="$out/restart-motion.csv" -jar "$emulator" "file://$game" "$WIDTH" "$HEIGHT" 2 > restart.log 2>&1
 python3 - <<'PY'
 import csv
 r=list(csv.DictReader(open("flow.csv")))
