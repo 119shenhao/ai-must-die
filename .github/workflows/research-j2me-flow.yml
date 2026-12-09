@@ -1,5 +1,5 @@
 name: J2ME character, progression and display validation
-# Controlled flow tests at three logical screen sizes.
+# Retry after correcting research-probe compilation.
 on:
   workflow_dispatch:
   push:
@@ -69,7 +69,8 @@ jobs:
           s=s.replace('if (world ? !(n.equals("e")','if(controllerClass && n.equals("<init>") && desc.equals("()V")) return new MethodVisitor(Opcodes.ASM8,mv) { public void visitInsn(int op) { if(op==Opcodes.RETURN) { super.visitVarInsn(Opcodes.ALOAD,0); super.visitMethodInsn(Opcodes.INVOKESTATIC,"FlowProbe","restart","(Ljava/lang/Object;)V",false); } super.visitInsn(op); } };\n            if(controllerClass)return mv;\n            if (world ? !(n.equals("e")')
           p.write_text(s)
           PY
-          javac --add-exports java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -d "$RUNNER_TEMP/probe" "$RUNNER_TEMP/MotionProbe.java" 'doc/j2me/Happy-Tree-Friends-Flippy-s-Flying-Frenzy_J2ME_EN_v105/SpecialProbe.java' 'doc/j2me/Happy-Tree-Friends-Flippy-s-Flying-Frenzy_J2ME_EN_v105/FlowProbe.java'
+          sed 's/public final class SpecialProbe/public class SpecialProbe/' 'doc/j2me/Happy-Tree-Friends-Flippy-s-Flying-Frenzy_J2ME_EN_v105/SpecialProbe.java' > "$RUNNER_TEMP/SpecialProbe.java"
+          javac --add-exports java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -d "$RUNNER_TEMP/probe" "$RUNNER_TEMP/MotionProbe.java" "$RUNNER_TEMP/SpecialProbe.java" 'doc/j2me/Happy-Tree-Friends-Flippy-s-Flying-Frenzy_J2ME_EN_v105/FlowProbe.java'
           printf 'Premain-Class: MotionProbe\n' > "$RUNNER_TEMP/probe.mf"
           jar cfm "$RUNNER_TEMP/motion-probe.jar" "$RUNNER_TEMP/probe.mf" -C "$RUNNER_TEMP/probe" .
       - name: Run character, damage, progression and restart fixtures

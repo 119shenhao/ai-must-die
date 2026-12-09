@@ -84,7 +84,7 @@ public final class FlowProbe extends SpecialProbe {
     reset(1);int idx=rock();
     int[] targets={0,200,201,700,701,1333,1334,1833,1834,2666,2667,3499,3500};
     int[] expected={0,0,1,1,2,2,3,3,3,3,3,3,3};
-    try(PrintWriter w=new PrintWriter("damage-stages.csv",true)){
+    try(PrintWriter w=new PrintWriter(new FileWriter("damage-stages.csv"),true)){
       w.println("damage,stage,special,score,pending");
       for(int i=0;i<targets.length;i++){
         while(get(H,"l",null)<targets[i])hit(idx);
@@ -138,7 +138,7 @@ public final class FlowProbe extends SpecialProbe {
     if(!Boolean.getBoolean("flow.restart"))return;
     try{
       ClassLoader cl=e.getClass().getClassLoader();D=Class.forName("d",false,cl);J=Class.forName("j",false,cl);
-      try(PrintWriter w=new PrintWriter("restart.csv",true)){
+      try(PrintWriter w=new PrintWriter(new FileWriter("restart.csv"),true)){
         boolean unlock=read("levellock1")==1,sound=read("sound")==0,vibra=read("vibra")==0;
         String[] names=(String[])obj(J,"a",String[].class,null),scores=(String[])obj(J,"b",String[].class,null);
         boolean rank=names[0].equals("TESTAI")&&scores[0].equals("12345");
@@ -152,7 +152,7 @@ public final class FlowProbe extends SpecialProbe {
     if(done)return;
     try{
       init(h);if(get(E,"m",null)!=0)return;done=true;
-      try(PrintWriter w=new PrintWriter("flow.csv",true)){
+      try(PrintWriter w=new PrintWriter(new FileWriter("flow.csv"),true)){
         log=w;
         w.println("check,passed");
         check("logical_screen",width==Integer.getInteger("flow.width")&&height==Integer.getInteger("flow.height"));
