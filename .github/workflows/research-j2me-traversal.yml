@@ -1,0 +1,88 @@
+name: J2ME all-level original-engine traversal
+# Independent practice starts; original update/render loop, input only during flight.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/research-j2me-traversal.yml'
+permissions:
+  contents: read
+jobs:
+  traversal:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {first: 1, last: 3}
+          - {first: 4, last: 6}
+          - {first: 7, last: 9}
+          - {first: 10, last: 12}
+          - {first: 13, last: 15}
+          - {first: 16, last: 18}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install virtual display and keyboard tools
+        run: sudo apt-get update -qq && sudo apt-get install -y xvfb xauth xdotool imagemagick ant
+      - name: Build pinned FreeJ2ME
+        run: |
+          git clone https://github.com/hex007/freej2me.git "$RUNNER_TEMP/freej2me"
+          cd "$RUNNER_TEMP/freej2me"
+          git checkout --detach eb4ac87e9a0b212ba701691eb67ee4892b2b1173
+          # Adapt only the emulator for headless MIDI and keyboard focus; original JAR is unchanged.
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("src/org/recompile/mobile/PlatformPlayer.java")
+          s = p.read_text()
+          assert "MidiSystem.getSequencer()" in s
+          p.write_text(s.replace("MidiSystem.getSequencer()", "MidiSystem.getSequencer(false)").replace("midi.close();", "if (midi != null) midi.close();"))
+          p = Path("src/org/recompile/freej2me/FreeJ2ME.java")
+          s = p.read_text()
+          assert "main.setVisible(true);" in s
+          p.write_text(s.replace("main.setVisible(true);", "main.setVisible(true);\n\t\tlcd.setFocusable(true);\n\t\tlcd.requestFocus();").replace('//~ System.out.println("keyPressed:  " + Integer.toString(mobikey));', 'System.out.println("keyPressed: " + mobikey);'))
+          p = Path("src/org/recompile/mobile/MIDletLoader.java")
+          s = p.read_text()
+          needle = "public Class loadClass(String name) throws ClassNotFoundException"
+          assert needle in s
+          start = s.index("{", s.index(needle)) + 1
+          s = s[:start] + '\n\t\tif (name.equals("MotionProbe") || name.equals("SpecialProbe") || name.equals("TraversalProbe")) return ClassLoader.getSystemClassLoader().loadClass(name);\n' + s[start:]
+          p.write_text(s)
+          PY
+          ant
+          test -s build/freej2me.jar
+      - name: Build runtime motion probe
+        run: |
+          mkdir -p "$RUNNER_TEMP/probe"
+          cp 'doc/j2me/Happy-Tree-Friends-Flippy-s-Flying-Frenzy_J2ME_EN_v105/MotionProbe.java' "$RUNNER_TEMP/MotionProbe.java"
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+          p=Path(os.environ["RUNNER_TEMP"])/"MotionProbe.java"
+          s=p.read_text()
+          needle="if(mode.getInt(null)==0)layout();"
+          assert needle in s
+          s=s.replace(needle,needle+" TraversalProbe.run(h);")
+          p.write_text(s)
+          PY
+          sed 's/public final class SpecialProbe/public class SpecialProbe/' 'doc/j2me/Happy-Tree-Friends-Flippy-s-Flying-Frenzy_J2ME_EN_v105/SpecialProbe.java' > "$RUNNER_TEMP/SpecialProbe.java"
+          javac --add-exports java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -d "$RUNNER_TEMP/probe" "$RUNNER_TEMP/MotionProbe.java" "$RUNNER_TEMP/SpecialProbe.java" 'doc/j2me/Happy-Tree-Friends-Flippy-s-Flying-Frenzy_J2ME_EN_v105/TraversalProbe.java'
+          printf 'Premain-Class: MotionProbe\n' > "$RUNNER_TEMP/probe.mf"
+          jar cfm "$RUNNER_TEMP/motion-probe.jar" "$RUNNER_TEMP/probe.mf" -C "$RUNNER_TEMP/probe" .
+      - name: Run complete original-engine traversal attempts
+        env:
+          FIRST: ${{ matrix.first }}
+          LAST: ${{ matrix.last }}
+          MOTION_AGENT: ${{ runner.temp }}/motion-probe.jar
+        run: xvfb-run -a -s '-screen 0 1100x1400x24' bash 'doc/j2me/Happy-Tree-Friends-Flippy-s-Flying-Frenzy_J2ME_EN_v105/traversal-fixture.sh' 'doc/j2me/Happy-Tree-Friends-Flippy-s-Flying-Frenzy_J2ME_EN_v105.jar' "$RUNNER_TEMP/freej2me/build/freej2me.jar" "$RUNNER_TEMP/traversal-evidence"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: j2me-traversal-evidence-${{ matrix.first }}-${{ matrix.last }}
+          path: ${{ runner.temp }}/traversal-evidence/
+          retention-days: 7
+          if-no-files-found: warn
