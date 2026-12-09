@@ -5,7 +5,7 @@ on:
     paths:
       - '.github/workflows/research-j2me.yml'
 permissions:
-  contents: read
+  contents: write
 jobs:
   decompile:
     runs-on: ubuntu-latest
@@ -26,3 +26,23 @@ jobs:
           path: ${{ runner.temp }}/j2me-research/
           retention-days: 3
           if-no-files-found: error
+      - name: Commit verified research outputs
+        env:
+          RESEARCH_DIR: doc/j2me/Happy-Tree-Friends-Flippy-s-Flying-Frenzy_J2ME_EN_v105
+        run: |
+          set -euo pipefail
+          test -s "$RUNNER_TEMP/j2me-research/java/FlippysFlyingFrenzy.java"
+          test -s "$RUNNER_TEMP/j2me-research/bytecode/l.txt"
+          for part in java bytecode metadata; do
+            mkdir -p "$RESEARCH_DIR/$part"
+            cp -a "$RUNNER_TEMP/j2me-research/$part/." "$RESEARCH_DIR/$part/"
+          done
+          git add -- "$RESEARCH_DIR/java" "$RESEARCH_DIR/bytecode" "$RESEARCH_DIR/metadata"
+          if git diff --cached --quiet; then
+            echo "Research outputs unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Archive J2ME decompilation and bytecode research"
+          git push origin HEAD:main

@@ -11,6 +11,6 @@
 - `.github/workflows/research-j2me.yml`：一次性 push 触发或手动运行。
 
 ## 反编译结果
-执行脚本后输出 `java/`、`bytecode/`、`metadata/`。CI 打包为 j2me-research artifact，保留 3 天，不自动提交完整第三方源码。当前仓库为 public；未经权利人许可不建议公开传播源码、图像或声音。仅使用独立实现的游戏机制，不复制原作表达。
+执行脚本后输出 `java/`、`bytecode/`、`metadata/`。CI 打包为 j2me-research artifact，保留 3 天；经项目所有者明确要求，同时将生成的 java/、bytecode/、metadata/ 保存至本目录。当前仓库为 public；第三方游戏仍受版权约束，公开传播须自行确认授权。仅使用独立实现的游戏机制，不复制原作表达。
 
-本报告基于对 JAR ZIP 目录、class 常量池、方法签名、方法长度及原包说明的静态解析；尚未运行游戏，尚未确认 CFR 输出结果。推断不等同于已验证算法。
+本报告基于对 JAR ZIP 目录、class 常量池、方法签名、方法长度及原包说明的静态解析；尚未运行游戏。首次 CFR 与 javap 工作流（run 48246951145）已成功，完整输出尚未逐个审查。推断不等同于已验证算法。
