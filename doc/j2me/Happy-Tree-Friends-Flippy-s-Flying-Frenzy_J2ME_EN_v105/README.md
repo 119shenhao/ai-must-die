@@ -14,3 +14,8 @@
 执行脚本后输出 `java/`、`bytecode/`、`metadata/`。CI 打包为 j2me-research artifact，保留 3 天；经项目所有者明确要求，同时将生成的 java/、bytecode/、metadata/ 保存至本目录。当前仓库为 public；第三方游戏仍受版权约束，公开传播须自行确认授权。仅使用独立实现的游戏机制，不复制原作表达。
 
 本报告基于对 JAR ZIP 目录、class 常量池、方法签名、方法长度及原包说明的静态解析；尚未运行游戏。首次 CFR 与 javap 工作流（run 48246951145）已成功，完整输出尚未逐个审查。推断不等同于已验证算法。
+
+## 深入研究
+- [第一阶段核心机制](PHASE1_CORE_MECHANICS.md)
+- [第二阶段完整系统与机关](PHASE2_GAME_SYSTEMS.md)
+- [研究总览与新游戏需求输入](RESEARCH_OVERVIEW.md)
