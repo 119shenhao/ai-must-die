@@ -1,0 +1,36 @@
+name: J2ME emulator validation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/research-j2me-emulator.yml'
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install virtual display and keyboard tools
+        run: sudo apt-get update -qq && sudo apt-get install -y xvfb xauth xdotool imagemagick ant
+      - name: Build pinned FreeJ2ME
+        run: |
+          git clone https://github.com/hex007/freej2me.git "$RUNNER_TEMP/freej2me"
+          cd "$RUNNER_TEMP/freej2me"
+          git checkout --detach eb4ac87e9a0b212ba701691eb67ee4892b2b1173
+          ant
+          test -s build/freej2me.jar
+      - name: Run original JAR and capture input sequence
+        run: xvfb-run -a -s '-screen 0 800x800x24' bash 'doc/j2me/Happy-Tree-Friends-Flippy-s-Flying-Frenzy_J2ME_EN_v105/emulator-smoke.sh' 'doc/j2me/Happy-Tree-Friends-Flippy-s-Flying-Frenzy_J2ME_EN_v105.jar' "$RUNNER_TEMP/freej2me/build/freej2me.jar" "$RUNNER_TEMP/emulator-evidence"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: j2me-emulator-evidence
+          path: ${{ runner.temp }}/emulator-evidence/
+          retention-days: 7
+          if-no-files-found: warn
