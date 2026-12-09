@@ -1,4 +1,5 @@
 name: J2ME emulator validation
+# Round 3: immediate lift from Ready, denser input samples.
 on:
   workflow_dispatch:
   push:

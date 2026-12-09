@@ -34,18 +34,28 @@ key 5 2
 snap 04-selection-attempt
 key 5 10
 snap 04-loading-attempt
-for i in 1 2 3; do
-  key q 1
-  snap "04-confirm-$i"
+# Ready dialog was observed at this exact stage in round 2.
+snap 04-ready
+xdotool keydown q
+sleep 0.12
+xdotool keyup q
+xdotool keydown 5
+sleep 0.18
+snap 05-initial-rise
+sleep 0.22
+snap 05-rise-later
+xdotool keyup 5
+for i in 1 2 3 4 5 6; do
+  sleep 0.14
+  snap "06-release-$i"
 done
-# Capture both input and release, without claiming that the game has entered play.
 for i in 1 2 3; do
   xdotool keydown 5
-  sleep 0.65
-  snap "05-hold-$i"
+  sleep 0.25
+  snap "07-hold-$i"
   xdotool keyup 5
-  sleep 0.65
-  snap "06-release-$i"
+  sleep 0.25
+  snap "08-release-$i"
 done
 key w 1
 snap 07-pause-attempt
