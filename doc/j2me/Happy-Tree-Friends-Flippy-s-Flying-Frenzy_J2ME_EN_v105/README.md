@@ -19,3 +19,7 @@
 - [第一阶段核心机制](PHASE1_CORE_MECHANICS.md)
 - [第二阶段完整系统与机关](PHASE2_GAME_SYSTEMS.md)
 - [研究总览与新游戏需求输入](RESEARCH_OVERVIEW.md)
+
+- [运动基准数据](MOTION_BASELINE.md)
+- [第四阶段：18关解析与难度设计](PHASE4_LEVEL_ANALYSIS.md)
+- [关卡统计复现脚本](analyze-levels.py)
