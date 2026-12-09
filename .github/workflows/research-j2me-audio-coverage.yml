@@ -1,0 +1,85 @@
+name: J2ME all audio slots and vibration gate
+# Per-file isolated output evidence, busy/mute gate, vibration boundary.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/research-j2me-audio-coverage.yml'
+permissions:
+  contents: read
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install virtual display and keyboard tools
+        run: sudo apt-get update -qq && sudo apt-get install -y xvfb xauth xdotool imagemagick ant ffmpeg timidity freepats pulseaudio pulseaudio-utils
+      - name: Build pinned FreeJ2ME
+        run: |
+          git clone https://github.com/hex007/freej2me.git "$RUNNER_TEMP/freej2me"
+          cd "$RUNNER_TEMP/freej2me"
+          git checkout --detach eb4ac87e9a0b212ba701691eb67ee4892b2b1173
+          # Adapt only the emulator for headless MIDI and keyboard focus; original JAR is unchanged.
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("src/org/recompile/mobile/PlatformPlayer.java")
+          s = p.read_text()
+          assert "MidiSystem.getSequencer()" in s
+          p.write_text(s.replace("MidiSystem.getSequencer()", "MidiSystem.getSequencer(false)").replace("midi.close();", "if (midi != null) midi.close();"))
+          p = Path("src/org/recompile/freej2me/FreeJ2ME.java")
+          s = p.read_text()
+          assert "main.setVisible(true);" in s
+          p.write_text(s.replace("main.setVisible(true);", "main.setVisible(true);\n\t\tlcd.setFocusable(true);\n\t\tlcd.requestFocus();").replace('//~ System.out.println("keyPressed:  " + Integer.toString(mobikey));', 'System.out.println("keyPressed: " + mobikey);'))
+          p = Path("src/org/recompile/mobile/MIDletLoader.java")
+          s = p.read_text()
+          needle = "public Class loadClass(String name) throws ClassNotFoundException"
+          assert needle in s
+          start = s.index("{", s.index(needle)) + 1
+          s = s[:start] + '\n\t\tif (name.equals("MotionProbe") || name.equals("AudioCoverageProbe")) return ClassLoader.getSystemClassLoader().loadClass(name);\n' + s[start:]
+          p.write_text(s)
+          PY
+          python3 "$GITHUB_WORKSPACE/doc/j2me/Happy-Tree-Friends-Flippy-s-Flying-Frenzy_J2ME_EN_v105/patch-audio-emulator.py" "$RUNNER_TEMP/freej2me"
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("src/javax/microedition/lcdui/Display.java")
+          s=p.read_text()
+          a="public boolean vibrate(int duration)"
+          assert a in s
+          i=s.index("{",s.index(a))+1
+          p.write_text(s[:i]+'\n        System.out.println("RESEARCH_VIBRATION,"+duration);\n'+s[i:])
+          PY
+          ant
+          test -s build/freej2me.jar
+      - name: Build runtime motion probe
+        run: |
+          mkdir -p "$RUNNER_TEMP/probe"
+          cp 'doc/j2me/Happy-Tree-Friends-Flippy-s-Flying-Frenzy_J2ME_EN_v105/MotionProbe.java' "$RUNNER_TEMP/MotionProbe.java"
+          python3 'doc/j2me/Happy-Tree-Friends-Flippy-s-Flying-Frenzy_J2ME_EN_v105/prepare-audio-probe.py' "$RUNNER_TEMP/MotionProbe.java"
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])/"MotionProbe.java"
+          s=p.read_text()
+          a="if(mode.getInt(null)==0)layout();"
+          assert a in s
+          p.write_text(s.replace(a,a+" AudioCoverageProbe.run(h);"))
+          PY
+          javac --add-exports java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -d "$RUNNER_TEMP/probe" "$RUNNER_TEMP/MotionProbe.java" 'doc/j2me/Happy-Tree-Friends-Flippy-s-Flying-Frenzy_J2ME_EN_v105/AudioCoverageProbe.java'
+          printf 'Premain-Class: MotionProbe\n' > "$RUNNER_TEMP/probe.mf"
+          jar cfm "$RUNNER_TEMP/motion-probe.jar" "$RUNNER_TEMP/probe.mf" -C "$RUNNER_TEMP/probe" .
+      - name: Run isolated original sound requests and vibration boundaries
+        env:
+          MOTION_AGENT: ${{ runner.temp }}/motion-probe.jar
+        run: xvfb-run -a -s '-screen 0 800x800x24' bash 'doc/j2me/Happy-Tree-Friends-Flippy-s-Flying-Frenzy_J2ME_EN_v105/audio-coverage-fixture.sh' 'doc/j2me/Happy-Tree-Friends-Flippy-s-Flying-Frenzy_J2ME_EN_v105.jar' "$RUNNER_TEMP/freej2me/build/freej2me.jar" "$RUNNER_TEMP/audio-coverage-evidence"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: j2me-audio-coverage-evidence
+          path: ${{ runner.temp }}/audio-coverage-evidence/
+          retention-days: 7
+          if-no-files-found: warn
