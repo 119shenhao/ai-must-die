@@ -1,5 +1,5 @@
 name: J2ME emulator validation
-# Round 3: immediate lift from Ready, denser input samples.
+# Round 4: per-update runtime telemetry; no original JAR changes.
 on:
   workflow_dispatch:
   push:
@@ -38,7 +38,15 @@ jobs:
           PY
           ant
           test -s build/freej2me.jar
+      - name: Build runtime motion probe
+        run: |
+          mkdir -p "$RUNNER_TEMP/probe"
+          javac --add-exports java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -d "$RUNNER_TEMP/probe" 'doc/j2me/Happy-Tree-Friends-Flippy-s-Flying-Frenzy_J2ME_EN_v105/MotionProbe.java'
+          printf 'Premain-Class: MotionProbe\n' > "$RUNNER_TEMP/probe.mf"
+          jar cfm "$RUNNER_TEMP/motion-probe.jar" "$RUNNER_TEMP/probe.mf" -C "$RUNNER_TEMP/probe" .
       - name: Run original JAR and capture input sequence
+        env:
+          MOTION_AGENT: ${{ runner.temp }}/motion-probe.jar
         run: xvfb-run -a -s '-screen 0 800x800x24' bash 'doc/j2me/Happy-Tree-Friends-Flippy-s-Flying-Frenzy_J2ME_EN_v105/emulator-smoke.sh' 'doc/j2me/Happy-Tree-Friends-Flippy-s-Flying-Frenzy_J2ME_EN_v105.jar' "$RUNNER_TEMP/freej2me/build/freej2me.jar" "$RUNNER_TEMP/emulator-evidence"
       - uses: actions/upload-artifact@v4
         if: always()

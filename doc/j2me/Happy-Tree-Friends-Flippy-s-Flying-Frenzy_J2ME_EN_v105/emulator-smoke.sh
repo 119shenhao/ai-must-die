@@ -5,7 +5,7 @@ emulator="$(realpath "$2")"
 out="$(realpath -m "$3")"
 mkdir -p "$out"
 cd "$out"
-java -jar "$emulator" "file://$game" 176 208 3 > emulator.log 2>&1 &
+java --add-exports java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -javaagent:"${MOTION_AGENT:?}"="$out/motion.csv" -jar "$emulator" "file://$game" 176 208 3 > emulator.log 2>&1 &
 pid=$!
 trap 'kill "$pid" 2>/dev/null || true' EXIT
 snap() { import -window root "$1.png"; printf '%s %s\n' "$(date -u +%FT%T.%NZ)" "$1" >> timeline.txt; }
@@ -59,6 +59,17 @@ for i in 1 2 3; do
 done
 key w 1
 snap 07-pause-attempt
+# Fail explicitly unless motion data from active gameplay was actually recorded.
+python3 - <<'PY'
+import csv
+with open("motion.csv") as f:
+    rows=list(csv.DictReader(f))
+active=[r for r in rows if r["mode"]=="0" and r["paused"]=="0"]
+assert len(active)>=60, f"insufficient active rows: {len(active)}"
+assert {r["fire"] for r in active}=={"0","1"}, "missing input transition"
+assert len({r["camera_x"] for r in active})>5, "missing camera movement"
+print(f"Captured {len(active)} active node samples; {len({r['step'] for r in active})} update steps")
+PY
 kill -0 "$pid"
 sha256sum ./*.png > screenshot-sha256.txt
 if [ "$(cut -d" " -f1 screenshot-sha256.txt | sort -u | wc -l)" -lt 2 ]; then
