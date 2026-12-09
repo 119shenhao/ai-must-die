@@ -1,5 +1,5 @@
 name: J2ME emulator validation
-# Round 4: per-update runtime telemetry; no original JAR changes.
+# Round 5: delegate the telemetry helper to the system class loader.
 on:
   workflow_dispatch:
   push:
@@ -35,6 +35,13 @@ jobs:
           s = p.read_text()
           assert "main.setVisible(true);" in s
           p.write_text(s.replace("main.setVisible(true);", "main.setVisible(true);\n\t\tlcd.setFocusable(true);\n\t\tlcd.requestFocus();").replace('//~ System.out.println("keyPressed:  " + Integer.toString(mobikey));', 'System.out.println("keyPressed: " + mobikey);'))
+          p = Path("src/org/recompile/mobile/MIDletLoader.java")
+          s = p.read_text()
+          needle = "public Class loadClass(String name) throws ClassNotFoundException"
+          assert needle in s
+          start = s.index("{", s.index(needle)) + 1
+          s = s[:start] + '\n\t\tif (name.equals("MotionProbe")) return ClassLoader.getSystemClassLoader().loadClass(name);\n' + s[start:]
+          p.write_text(s)
           PY
           ant
           test -s build/freej2me.jar
