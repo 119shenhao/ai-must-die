@@ -1,0 +1,16 @@
+# Flippy’s Flying Frenzy — 研究索引
+
+研究对象：同目录上一级的 `Happy-Tree-Friends-Flippy-s-Flying-Frenzy_J2ME_EN_v105.jar`（156554 bytes；Git blob ab2deb1c4384c9e442e901cf701734f32eb44cab）。
+原包 Manifest：版本 1.05，CLDC 1.0 / MIDP 1.0；实际字节码引用 GameCanvas。语言文件为 UTF-16LE 俄语，虽然文件名标记 EN。
+
+## 目录
+- [功能分解](FUNCTIONS.md)：玩法、输入、状态、计分、资源。
+- [实现分解](IMPLEMENTATION.md)：已确认的类、方法签名与后续研究路线。
+- [资源清单](RESOURCES.md)：关卡和素材容器。
+- `decompile.sh`：生成 CFR Java 反编译及 javap 字节码结果。
+- `.github/workflows/research-j2me.yml`：一次性 push 触发或手动运行。
+
+## 反编译结果
+执行脚本后输出 `java/`、`bytecode/`、`metadata/`。CI 打包为 j2me-research artifact，保留 3 天，不自动提交完整第三方源码。当前仓库为 public；未经权利人许可不建议公开传播源码、图像或声音。仅使用独立实现的游戏机制，不复制原作表达。
+
+本报告基于对 JAR ZIP 目录、class 常量池、方法签名、方法长度及原包说明的静态解析；尚未运行游戏，尚未确认 CFR 输出结果。推断不等同于已验证算法。

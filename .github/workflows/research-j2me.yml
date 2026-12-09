@@ -1,0 +1,28 @@
+name: J2ME research decompile
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/research-j2me.yml'
+permissions:
+  contents: read
+jobs:
+  decompile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Download pinned CFR version
+        run: curl --fail --silent --show-error --location --retry 3 https://repo.maven.apache.org/maven2/org/benf/cfr/0.152/cfr-0.152.jar -o "$RUNNER_TEMP/cfr.jar"
+      - name: Decompile and disassemble
+        run: CFR_JAR="$RUNNER_TEMP/cfr.jar" bash 'doc/j2me/Happy-Tree-Friends-Flippy-s-Flying-Frenzy_J2ME_EN_v105/decompile.sh' "$RUNNER_TEMP/j2me-research"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: j2me-research
+          path: ${{ runner.temp }}/j2me-research/
+          retention-days: 3
+          if-no-files-found: error
