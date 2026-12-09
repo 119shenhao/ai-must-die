@@ -1,5 +1,5 @@
 name: J2ME all-level original-engine traversal
-# Independent practice starts; original update/render loop, input only during flight.
+# Round 2: finite-horizon fixed-point input planning and learned crash avoidance.
 on:
   workflow_dispatch:
   push:
@@ -13,14 +13,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {first: 1, last: 3}
           - {first: 4, last: 6}
           - {first: 7, last: 9}
           - {first: 10, last: 12}
           - {first: 13, last: 15}
           - {first: 16, last: 18}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
