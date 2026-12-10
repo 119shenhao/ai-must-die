@@ -1,0 +1,47 @@
+type Color=readonly [number,number,number,number];
+export class Renderer {
+  private gl:WebGL2RenderingContext;private program:WebGLProgram;private buffer:WebGLBuffer;private vao:WebGLVertexArrayObject;
+  private data:number[]=[];
+  constructor(readonly canvas:HTMLCanvasElement){
+    const gl=canvas.getContext('webgl2',{alpha:false,antialias:true});
+    if(!gl)throw new Error('WebGL 2 is required');
+    this.gl=gl;
+    const shader=(type:number,source:string)=>{
+      const s=gl.createShader(type);if(!s)throw new Error('Shader allocation failed');
+      gl.shaderSource(s,source);gl.compileShader(s);
+      if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s)||'Shader compilation failed');
+      return s;
+    };
+    const vs=shader(gl.VERTEX_SHADER,`#version 300 es
+in vec2 aPosition;in vec4 aColor;out vec4 vColor;
+void main(){gl_Position=vec4(aPosition/vec2(200.0,-360.0)+vec2(-1.0,1.0),0.0,1.0);vColor=aColor;}`);
+    const fs=shader(gl.FRAGMENT_SHADER,`#version 300 es
+precision mediump float;in vec4 vColor;out vec4 color;void main(){color=vColor;}`);
+    const p=gl.createProgram(),b=gl.createBuffer(),vao=gl.createVertexArray();
+    if(!p||!b||!vao)throw new Error('GPU allocation failed');
+    gl.attachShader(p,vs);gl.attachShader(p,fs);gl.linkProgram(p);gl.deleteShader(vs);gl.deleteShader(fs);
+    if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p)||'Program link failed');
+    this.program=p;this.buffer=b;this.vao=vao;
+    gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,b);
+    const pos=gl.getAttribLocation(p,'aPosition'),col=gl.getAttribLocation(p,'aColor');
+    gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,2,gl.FLOAT,false,24,0);
+    gl.enableVertexAttribArray(col);gl.vertexAttribPointer(col,4,gl.FLOAT,false,24,8);
+  }
+  begin(){
+    const gl=this.gl,dpr=Math.min(devicePixelRatio||1,2.5);
+    const w=Math.max(1,Math.round(this.canvas.clientWidth*dpr)),h=Math.max(1,Math.round(this.canvas.clientHeight*dpr));
+    if(this.canvas.width!==w||this.canvas.height!==h){this.canvas.width=w;this.canvas.height=h;}
+    gl.viewport(0,0,w,h);gl.clearColor(.065,.1,.14,1);gl.clear(gl.COLOR_BUFFER_BIT);this.data.length=0;
+  }
+  private vertex(x:number,y:number,c:Color){this.data.push(x,y,...c);}
+  private quad(ax:number,ay:number,bx:number,by:number,cx:number,cy:number,dx:number,dy:number,c:Color){
+    this.vertex(ax,ay,c);this.vertex(bx,by,c);this.vertex(cx,cy,c);this.vertex(ax,ay,c);this.vertex(cx,cy,c);this.vertex(dx,dy,c);
+  }
+  rect(x:number,y:number,w:number,h:number,c:Color){this.quad(x,y,x+w,y,x+w,y+h,x,y+h,c);}
+  line(x:number,y:number,xx:number,yy:number,width:number,c:Color){
+    const dx=xx-x,dy=yy-y,d=Math.hypot(dx,dy);if(d<1e-6)return;
+    const a=-dy/d*width/2,b=dx/d*width/2;
+    this.quad(x+a,y+b,xx+a,yy+b,xx-a,yy-b,x-a,y-b,c);
+  }
+  end(){const gl=this.gl;gl.useProgram(this.program);gl.bindVertexArray(this.vao);gl.bindBuffer(gl.ARRAY_BUFFER,this.buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(this.data),gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,this.data.length/6);}
+}
