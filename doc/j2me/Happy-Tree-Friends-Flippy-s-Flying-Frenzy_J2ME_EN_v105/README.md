@@ -1,35 +1,44 @@
-# Flippy’s Flying Frenzy — 研究索引
+# Flippy’s Flying Frenzy — 原版研究索引
 
-研究对象：同目录上一级的 `Happy-Tree-Friends-Flippy-s-Flying-Frenzy_J2ME_EN_v105.jar`（156554 bytes；Git blob ab2deb1c4384c9e442e901cf701734f32eb44cab）。
-原包 Manifest：版本 1.05，CLDC 1.0 / MIDP 1.0；实际字节码引用 GameCanvas。语言文件为 UTF-16LE 俄语，虽然文件名标记 EN。
+本目录只维护原版研究证据与复现工具；原创产品要求见[需求索引](../../design/GAME_REQUIREMENTS.md)。早期阶段的未完成描述仅代表当时状态，最新研究状态以本页为准。
 
-## 目录
-- [功能分解](FUNCTIONS.md)：玩法、输入、状态、计分、资源。
-- [实现分解](IMPLEMENTATION.md)：已确认的类、方法签名与后续研究路线。
-- [资源清单](RESOURCES.md)：关卡和素材容器。
-- `decompile.sh`：生成 CFR Java 反编译及 javap 字节码结果。
-- `.github/workflows/research-j2me.yml`：一次性 push 触发或手动运行。
+## 原包及复现
+[JAR](../Happy-Tree-Friends-Flippy-s-Flying-Frenzy_J2ME_EN_v105.jar)，156554 bytes，Git blob ab2deb1c4384c9e442e901cf701734f32eb44cab；Manifest 1.05，CLDC 1.0 / MIDP 1.0，实际引用 GameCanvas；文件名 EN 但语言文件为 UTF-16LE 俄语。核心类 FlippysFlyingFrenzy.class 与 a.class 至 l.class，另有 Nokia 兼容类。原始 JAR 未修改。
+[decompile.sh](decompile.sh) 生成 java/、bytecode/、metadata/；[研究工作流](../../../.github/workflows/research-j2me.yml) 首次成功 run 48246951145，产物 j2me-research 保留3天。依项目所有者要求保留生成证据；第三方资料公开传播须确认授权，不复制原作表达或素材至新作。
 
-## 反编译结果
-执行脚本后输出 `java/`、`bytecode/`、`metadata/`。CI 打包为 j2me-research artifact，保留 3 天；经项目所有者明确要求，同时将生成的 java/、bytecode/、metadata/ 保存至本目录。当前仓库为 public；第三方游戏仍受版权约束，公开传播须自行确认授权。仅使用独立实现的游戏机制，不复制原作表达。
-
-本报告基于对 JAR ZIP 目录、class 常量池、方法签名、方法长度及原包说明的静态解析；尚未运行游戏。首次 CFR 与 javap 工作流（run 48246951145）已成功，完整输出尚未逐个审查。推断不等同于已验证算法。
-
-## 深入研究
-- [第一阶段核心机制](PHASE1_CORE_MECHANICS.md)
-- [第二阶段完整系统与机关](PHASE2_GAME_SYSTEMS.md)
-- [研究总览与新游戏需求输入](RESEARCH_OVERVIEW.md)
-
-- [运动基准数据](MOTION_BASELINE.md)
-- [第四阶段：18关解析与难度设计](PHASE4_LEVEL_ANALYSIS.md)
-- [关卡统计复现脚本](analyze-levels.py)
-
-- [第五阶段：特殊机关、资源与音频专项](PHASE5_SPECIAL_RESEARCH.md)
-
-- [第六阶段：角色、流程、存档与显示](PHASE6_FLOW_RESEARCH.md)
-- [第七阶段：实际音频播放与时序](PHASE7_AUDIO_RESEARCH.md)
-
-- [第八阶段：全部关卡推进覆盖](PHASE8_TRAVERSAL_RESEARCH.md)
+## 专项证据
+| 报告 | 内容 |
+|---|---|
+| [Phase 1](PHASE1_CORE_MECHANICS.md) | 飞行、绳索、碰撞、关卡格式 |
+| [Phase 2](PHASE2_GAME_SYSTEMS.md) | 机关、计分、连击、生命、菜单及存储 |
+| [Phase 3](PHASE3_EMULATOR_VALIDATION.md) | 动态运动、碰撞及连击 |
+| [运动补充](MOTION_BASELINE.md) | 第5/6轮轨迹及扣命量化数据 |
+| [Phase 4](PHASE4_LEVEL_ANALYSIS.md) | 关卡解析及难度，[复现脚本](analyze-levels.py) |
+| [Phase 5](PHASE5_SPECIAL_RESEARCH.md) | 特殊机关和资源审计 |
+| [Phase 6](PHASE6_FLOW_RESEARCH.md) | 角色、流程、存档及显示 |
+| [Phase 7](PHASE7_AUDIO_RESEARCH.md) | 实际音频播放与时序 |
+| [Phase 8](PHASE8_TRAVERSAL_RESEARCH.md) | 全部关卡动态推进 |
 
 ## 当前研究状态（2026-12-09）
-阶段一至八已完成计划内静态与动态专项：18关逐关真实逻辑通关、21类机关、流程持久化与10项音频播放。早期章节中的未运行或待覆盖为当时历史状态；最新结论以 [研究总览](RESEARCH_OVERVIEW.md) 和 [第八阶段](PHASE8_TRAVERSAL_RESEARCH.md) 为准。模拟器加速测试不是连续正式模式全程人工通关，真机声光触觉延迟待新游戏真机测试。原始 JAR 未修改，新游戏尚未开发。
+计划内静态及动态专项完成。逐关动态推进见 Phase 8，机关覆盖见 Phase 5，流程断言见 Phase 6，逐项声音验证见 Phase 7，连击公式动态复核见 Phase 3。未穷尽所有输入、随机轨迹、连续正式模式全程人工通关；真实硬件声光触觉延迟未验证。原创游戏状态见[项目状态](../../management/PROJECT_STATUS.md)。
+
+## 早期静态类索引（推断不等于实测）
+方法后的数字为 JVM Code 字节长度，不是源码行数。混淆名必须结合描述符区分。
+
+| 类 | 证据 | 初步职责 |
+|---|---|---|
+| FlippysFlyingFrenzy | MIDlet；startApp、run、pauseApp、destroyApp | 生命周期、线程 |
+| i | GameCanvas；paint、keyPressed、keyReleased | 输入与绘制入口 |
+| e | 109 字段；m()V 2105 bytes；菜单/关卡/分数文案 | 游戏状态、界面编排（推断） |
+| l | 134 字段；a(BIIII)V 2807；g()V 2403；a([[I)V 1955；a(JJLc;IZ)Z 358；大量 Graphics 方法 | 世界/障碍/渲染/碰撞候选 |
+| h | 46 字段；b()V 553；d()V 689；e()V 405；a(Graphics)V 1187；rotateTick、chopper、角色部件资源名 | 飞行器与角色运动候选 |
+| c | 24 字段；a(II)Z、b(II)Z、a(Lc;)Z、b(Lc;)Z | 空间几何/碰撞候选 |
+| k | DataInputStream、Image.createImage、REAL-LEVEL、kspr 名称 | 二进制资源和关卡加载 |
+| a | drawRegion、drawImage | 精灵绘制 |
+| b | Media Manager.createPlayer、AMR、MIDI | 音频 |
+| d | RecordStore；sound/vibra 等由其他类调用 | 配置存储 |
+| f | 读取 language.txt；Unicode 校验 | 本地化 |
+| g | splash PNG、flippy 部件、Graphics | 启动/展示候选 |
+| j | RecordStore、默认分数与名字 | 排行榜 |
+
+
