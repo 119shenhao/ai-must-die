@@ -1,11 +1,11 @@
-import {cameraView} from './camera.js';
+import {cameraView,nearCameraView} from './camera.js';
 type Color=readonly [number,number,number,number];
 export class Renderer {
   private gl:WebGL2RenderingContext;private program:WebGLProgram;private buffer:WebGLBuffer;private vao:WebGLVertexArrayObject;
   private data:number[]=[];
   private cameraUniform:WebGLUniformLocation;
-  viewWidth=400;viewLeft=0;
-  constructor(readonly canvas:HTMLCanvasElement,readonly landscape=false){
+  viewWidth=400;viewLeft=0;viewHeight=720;viewTop=0;
+  constructor(readonly canvas:HTMLCanvasElement,readonly landscape=false,readonly near=false){
     const gl=canvas.getContext('webgl2',{alpha:false,antialias:true});
     if(!gl)throw new Error('WebGL 2 is required');
     this.gl=gl;
@@ -16,8 +16,8 @@ export class Renderer {
       return s;
     };
     const vs=shader(gl.VERTEX_SHADER,`#version 300 es
-in vec2 aPosition;in vec4 aColor;out vec4 vColor;uniform vec2 uCamera;
-void main(){gl_Position=vec4((aPosition-vec2(uCamera.x,0.0))/vec2(uCamera.y*0.5,-360.0)+vec2(-1.0,1.0),0.0,1.0);vColor=aColor;}`);
+in vec2 aPosition;in vec4 aColor;out vec4 vColor;uniform vec4 uCamera;
+void main(){gl_Position=vec4((aPosition-uCamera.xy)/vec2(uCamera.z*0.5,-uCamera.w*0.5)+vec2(-1.0,1.0),0.0,1.0);vColor=aColor;}`);
     const fs=shader(gl.FRAGMENT_SHADER,`#version 300 es
 precision mediump float;in vec4 vColor;out vec4 color;void main(){color=vColor;}`);
     const p=gl.createProgram(),b=gl.createBuffer(),vao=gl.createVertexArray();
@@ -31,11 +31,12 @@ precision mediump float;in vec4 vColor;out vec4 color;void main(){color=vColor;}
     gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,2,gl.FLOAT,false,24,0);
     gl.enableVertexAttribArray(col);gl.vertexAttribPointer(col,4,gl.FLOAT,false,24,8);
   }
-  begin(){
+  begin(rigTop=0,rigBottom=720){
     const gl=this.gl,dpr=Math.min(devicePixelRatio||1,2.5);
     const w=Math.max(1,Math.round(this.canvas.clientWidth*dpr)),h=Math.max(1,Math.round(this.canvas.clientHeight*dpr));
     if(this.canvas.width!==w||this.canvas.height!==h){this.canvas.width=w;this.canvas.height=h;}
-    const camera=cameraView(this.landscape,w,h);this.viewWidth=camera.width;this.viewLeft=camera.left;
+    const camera=this.near?nearCameraView(w,h,rigTop,rigBottom):{...cameraView(this.landscape,w,h),height:720,top:0};
+    this.viewWidth=camera.width;this.viewLeft=camera.left;this.viewHeight=camera.height;this.viewTop=camera.top;
     gl.viewport(0,0,w,h);gl.clearColor(.065,.1,.14,1);gl.clear(gl.COLOR_BUFFER_BIT);this.data.length=0;
   }
   private vertex(x:number,y:number,c:Color){this.data.push(x,y,...c);}
@@ -48,5 +49,5 @@ precision mediump float;in vec4 vColor;out vec4 color;void main(){color=vColor;}
     const a=-dy/d*width/2,b=dx/d*width/2;
     this.quad(x+a,y+b,xx+a,yy+b,xx-a,yy-b,x-a,y-b,c);
   }
-  end(){const gl=this.gl;gl.useProgram(this.program);gl.uniform2f(this.cameraUniform,this.viewLeft,this.viewWidth);gl.bindVertexArray(this.vao);gl.bindBuffer(gl.ARRAY_BUFFER,this.buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(this.data),gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,this.data.length/6);}
+  end(){const gl=this.gl;gl.useProgram(this.program);gl.uniform4f(this.cameraUniform,this.viewLeft,this.viewTop,this.viewWidth,this.viewHeight);gl.bindVertexArray(this.vao);gl.bindBuffer(gl.ARRAY_BUFFER,this.buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(this.data),gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,this.data.length/6);}
 }

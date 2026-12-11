@@ -18,7 +18,9 @@ export function visibleObstacles(distance:number,minX=-12,maxX=412):Obstacle[]{
 }
 function overlap(x:number,y:number,w:number,h:number,o:Obstacle){return x<o.x+o.w&&x+w>o.x&&y<o.y+o.h&&y+h>o.y;}
 export class Graybox {
- readonly flight=new Flight(); robotHits=0; aircraftHits=0; robotFlash=0; aircraftFlash=0;
+ readonly flight:Flight;
+ constructor(scrollSpeed=110){this.flight=new Flight(scrollSpeed);}
+ robotHits=0; aircraftHits=0; robotFlash=0; aircraftFlash=0;
  private seenRobot=new Set<number>();private seenAircraft=new Set<number>();
  step(dt:number,held:boolean){
   this.flight.step(dt,held);

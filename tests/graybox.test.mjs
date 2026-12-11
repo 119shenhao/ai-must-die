@@ -47,3 +47,25 @@ test('very wide camera includes obstacles over multiple route cycles',()=>{
  assert.ok(o.some(x=>x.id===16));
  assert.equal(new Set(o.map(x=>x.id)).size,o.length);
 });
+
+import {nearCameraView} from '../.test-build/render/camera.js';
+test('near camera keeps the rig framed and preserves uniform scale',()=>{
+ for(const [w,h] of [[926,428],[1280,720],[1024,768]]){
+  for(const [top,bottom] of [[55,320],[200,465],[470,750]]){
+   const c=nearCameraView(w,h,top,bottom);
+   assert.ok(Math.abs(c.width/c.height-w/h)<1e-9);
+   assert.ok(Math.abs((100-c.left)/c.width-.25)<1e-9);
+   assert.ok(c.top<=top);assert.ok(c.top+c.height>=bottom);
+  }
+ }
+ const c=nearCameraView(926,428,200,465);
+ assert.ok(c.width*.75/165>=5&&c.width*.75/165<=6);
+});
+test('near mode changes horizontal speed only, not vertical flight or rope',()=>{
+ const a=new Graybox(),b=new Graybox(165);
+ for(let i=0;i<1200;i++){const held=i%300<110;a.step(1/120,held);b.step(1/120,held);}
+ assert.ok(Math.abs(a.flight.distance-1100)<1e-6);
+ assert.ok(Math.abs(b.flight.distance-1650)<1e-6);
+ assert.equal(a.flight.y,b.flight.y);assert.equal(a.flight.vy,b.flight.vy);
+ assert.deepEqual(a.flight.rope.points,b.flight.rope.points);
+});

@@ -5,20 +5,23 @@ import {Graybox} from './game/graybox.js';
 import {drawGraybox} from './render/graybox.js';
 import {PointerInput} from './input/pointer.js';
 import {AudioSystem} from './audio/audio.js';
-const landscape=new URLSearchParams(location.search).get('view')==='landscape';
+const view=new URLSearchParams(location.search).get('view');
+const near=view==='near';
+const landscape=view==='landscape'||near;
+const scrollSpeed=near?165:110;
 document.documentElement.classList.toggle('landscape',landscape);
 if(landscape){
- document.title='AI Must Die | Landscape Graybox';
- document.querySelector('header small')!.textContent='LANDSCAPE · ADAPTIVE VIEW';
+ document.title=near?'AI Must Die | Near Graybox':'AI Must Die | Landscape Graybox';
+ document.querySelector('header small')!.textContent=near?'LANDSCAPE · NEAR VIEW':'LANDSCAPE · ADAPTIVE VIEW';
 }
 const canvas=document.querySelector<HTMLCanvasElement>('#game')!;
 const status=document.querySelector<HTMLElement>('#status')!;
 const stats=document.querySelector<HTMLElement>('#stats')!;
 const pause=document.querySelector<HTMLButtonElement>('#pause')!;
 const input=new PointerInput(canvas),audio=new AudioSystem(),clock=new FixedClock();
-let game=new Graybox(),renderer:Renderer|undefined,raf=0,last=0,started=false,paused=false;
+let game=new Graybox(scrollSpeed),renderer:Renderer|undefined,raf=0,last=0,started=false,paused=false;
 function stop(){cancelAnimationFrame(raf);raf=0;last=0;clock.reset();input.clear();}
-function init(){try{renderer=new Renderer(canvas,landscape);status.textContent='Hold to climb · Release to descend';start();}catch(e){renderer=undefined;status.textContent=String(e);}}
+function init(){try{renderer=new Renderer(canvas,landscape,near);status.textContent='Hold to climb · Release to descend';start();}catch(e){renderer=undefined;status.textContent=String(e);}}
 function start(){if(!raf&&renderer&&!document.hidden)raf=requestAnimationFrame(frame);}
 function frame(now:number){
  raf=0;if(!renderer||document.hidden)return;
@@ -33,6 +36,6 @@ window.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.b
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();stop();renderer=undefined;status.textContent='Graphics context lost';});
 canvas.addEventListener('webglcontextrestored',()=>init());
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();void audio.suspend().catch(()=>{});}else start();});
-document.querySelector('#reset')!.addEventListener('click',()=>{game=new Graybox();started=false;paused=false;pause.textContent='Ⅱ';last=0;clock.reset();input.clear();});
+document.querySelector('#reset')!.addEventListener('click',()=>{game=new Graybox(scrollSpeed);started=false;paused=false;pause.textContent='Ⅱ';last=0;clock.reset();input.clear();});
 pause.addEventListener('click',()=>{paused=!paused;pause.textContent=paused?'▶':'Ⅱ';last=0;clock.reset();input.clear();});
 init();
