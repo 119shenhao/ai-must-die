@@ -9,6 +9,6 @@ export class Flight {
     this.y+=this.vy*dt;
     if(this.y<75||this.y>490){this.y=Math.max(75,Math.min(490,this.y));this.vy=0;}
     this.distance+=110*dt;
-    this.rope.step({x:this.x,y:this.y+16},dt);
+    this.rope.step({x:this.x,y:this.y+16},dt,-100);
   }
 }
