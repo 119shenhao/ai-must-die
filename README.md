@@ -2,7 +2,7 @@
 
 原创竖屏、单手操作的物理破坏解压游戏。玩家控制直升机，利用绳索悬挂 AI 机器人，通过原创机关产生丰富的碰撞、损伤和机械解体效果。
 
-**当前阶段（2026-12-10）：初始工程开发。** 原作研究已完成计划内动态覆盖；新游戏进入技术原型阶段。以下设计文档包含已确认方向与待验证建议，具体状态以各文档为准。
+**当前阶段（2026-12-11）：技术原型与需求细化。** 首次 Game CI 已通过，详见项目状态。 原作研究已完成计划内动态覆盖；新游戏进入技术原型阶段。以下设计文档包含已确认方向与待验证建议，具体状态以各文档为准。
 
 ## 项目目录
 
@@ -10,22 +10,33 @@
 | --- | --- |
 | [src/](src/) | 游戏核心模块与 WebGL 2 技术原型 |
 | [tests/](tests/) | 核心逻辑自动测试 |
-| [doc/design/](doc/design/) | AI Must Die 自身的原创游戏设计与技术规格 |
+| [AGENTS.md](AGENTS.md) | 所有开发者与 AI 的强制交接及开发规范 |
+| [doc/design/](doc/design/) | 原创游戏需求与设计 |
+| [doc/development/](doc/development/) | 技术架构、实施基线、开发与测试规范 |
+| [doc/management/](doc/management/) | 路线图、项目状态与交接 |
 | [doc/j2me/](doc/j2me/) | 参考游戏 J2ME 版本及研究资料，不属于新游戏运行时代码 |
 | [.github/workflows/](.github/workflows/) | 原作研究、模拟器验证等自动化工作流 |
+
+## 新会话必读
+
+[AGENTS.md](AGENTS.md) → [总体需求](doc/design/GAME_REQUIREMENTS.md) → [技术架构](doc/development/ENGINE_ARCHITECTURE.md) → [技术实现规范](doc/development/TECHNICAL_SPECIFICATION.md) → [项目状态](doc/management/PROJECT_STATUS.md)。涉及专项任务时继续阅读对应专题。
 
 ## 1. AI Must Die 设计文档
 
 | 文档 | 内容 |
 | --- | --- |
-| [初始工程实施基线](doc/design/IMPLEMENTATION_BASELINE.md) | 技术选型、运行方法与原型范围 |
+| [总体需求](doc/design/GAME_REQUIREMENTS.md) | 已确认需求、待决事项及追踪编号 |
 | [竖屏与单手操作](doc/design/PORTRAIT_GAMEPLAY.md) | 横向自动卷动、按住上升/松开下降、镜头与屏幕适配 |
-| [自研轻量级游戏引擎](doc/design/ENGINE_ARCHITECTURE.md) | 原生 WebGL 2.0、物理与渲染分离、性能目标 |
 | [机器人机械骨骼与物理破坏](doc/design/ROBOT_PHYSICS.md) | 多刚体、绳索、可断裂关节、局部损伤及机器人候选类型 |
 | [原创关卡设计与自动化验证](doc/design/LEVEL_DESIGN_SYSTEM.md) | 固定关卡生成、可通关验证、难度与节奏 |
 | [无尽模式](doc/design/ENDLESS_MODE.md) | 通关第6关解锁、连续生成、机器人报废后自动替换 |
 | [人类驾驶员设计](doc/design/PILOT_CHARACTER.md) | 固定原创角色、驾驶舱可辨识度及表情反馈 |
 | [商业化设计](doc/design/MONETIZATION.md) | 免费下载、永久移除强制广告、可选激励广告及独立内购 |
+
+## 技术开发与项目管理
+
+- [引擎架构](doc/development/ENGINE_ARCHITECTURE.md) · [实施基线](doc/development/IMPLEMENTATION_BASELINE.md) · [技术实现规范](doc/development/TECHNICAL_SPECIFICATION.md) · [测试标准](doc/development/TESTING_STANDARD.md)
+- [开发路线图](doc/management/DEVELOPMENT_ROADMAP.md) · [项目状态与交接](doc/management/PROJECT_STATUS.md)
 
 ## 2. 参考游戏研究：Happy Tree Friends — Flippy's Flying Frenzy (J2ME)
 

@@ -47,4 +47,4 @@
 - 用固定物理时间步测试不同渲染帧率、重负载、暂停恢复、长时间无尽模式；视觉特效不得拖垮核心物理。
 - 真实设备体验决定最终关节复杂度和参数，不单纯追求骨骼数量。
 
-相关：[自研轻量引擎](ENGINE_ARCHITECTURE.md)、[原创关卡与自动测试](LEVEL_DESIGN_SYSTEM.md)。
+相关：[自研轻量引擎](../development/ENGINE_ARCHITECTURE.md)、[原创关卡与自动测试](LEVEL_DESIGN_SYSTEM.md)。
