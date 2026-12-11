@@ -5,12 +5,13 @@ const dark:C=[.17,.18,.19,1],mid:C=[.42,.44,.46,1],light:C=[.78,.8,.82,1], white
 export function drawGraybox(r:Renderer,g:Graybox,alpha:number){
  const f=g.flight,y=f.previousY+(f.y-f.previousY)*alpha;
  r.begin();
+ const left=r.viewLeft,right=left+r.viewWidth;
  // Low-contrast parallax reference geometry, no production artwork.
- r.rect(0,0,400,720,[.23,.25,.27,1]);
- for(let i=-1;i<8;i++){const x=i*88-(f.distance*.22)%88;r.rect(x,95,43,605,[.27,.29,.31,1]);r.rect(x+8,115,27,7,[.33,.35,.37,1]);}
- for(let i=-1;i<7;i++){const x=i*94-(f.distance*.5)%94;r.rect(x,620,62,80,[.31,.33,.35,1]);}
- r.rect(0,700,400,20,dark);r.line(0,700,400,700,2,mid);
- for(const o of visibleObstacles(f.distance)){
+ r.rect(left,0,r.viewWidth,720,[.23,.25,.27,1]);
+ for(let i=Math.floor(left/88)-1;i<Math.ceil(right/88)+2;i++){const x=i*88-(f.distance*.22)%88;r.rect(x,95,43,605,[.27,.29,.31,1]);r.rect(x+8,115,27,7,[.33,.35,.37,1]);}
+ for(let i=Math.floor(left/94)-1;i<Math.ceil(right/94)+2;i++){const x=i*94-(f.distance*.5)%94;r.rect(x,620,62,80,[.31,.33,.35,1]);}
+ r.rect(left,700,r.viewWidth,20,dark);r.line(left,700,right,700,2,mid);
+ for(const o of visibleObstacles(f.distance,left-12,right+12)){
   r.rect(o.x,o.y,o.w,o.h,dark);r.rect(o.x+4,o.y,o.w-8,o.h,mid);
   const edge=o.kind==='floor'?o.y:o.y+o.h-12;
   r.rect(o.x,edge,o.w,12,light);

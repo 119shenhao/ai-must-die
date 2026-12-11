@@ -9,11 +9,11 @@ const route=[
  {x:1510,y:0,w:48,h:130,kind:'ceiling'}
 ] as const;
 export const routeLength=1800;
-export function visibleObstacles(distance:number):Obstacle[]{
+export function visibleObstacles(distance:number,minX=-12,maxX=412):Obstacle[]{
  const cycle=Math.floor(distance/routeLength), result:Obstacle[]=[];
  for(let c=cycle-1;c<=cycle+1;c++){if(c<0)continue;route.forEach((o,i)=>{
  const x=o.x+c*routeLength-distance;
- if(x+o.w>=-12&&x<=412)result.push({...o,x,id:c*route.length+i});
+ if(x+o.w>=minX&&x<=maxX)result.push({...o,x,id:c*route.length+i});
  });}return result;
 }
 function overlap(x:number,y:number,w:number,h:number,o:Obstacle){return x<o.x+o.w&&x+w>o.x&&y<o.y+o.h&&y+h>o.y;}

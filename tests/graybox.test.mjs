@@ -15,3 +15,18 @@ test('graybox fixed-step flight and contacts reproduce, rope moves laterally',()
  assert.ok(Math.abs(a.flight.rope.points.at(-1).x-a.flight.x)>1);
  assert.ok(a.flight.rope.points.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)));
 });
+
+test('wide camera reveals upcoming obstacles without changing the simulation',()=>{
+ const normal=visibleObstacles(0),wide=visibleObstacles(0,-232,1072);
+ assert.equal(normal.length,1);assert.equal(wide.length,4);
+ assert.deepEqual(wide.filter(o=>o.x<=412&&o.x+o.w>=-12),normal);
+ assert.ok(visibleObstacles(1750,-232,1072).some(o=>o.id===6));
+ const a=new Graybox(),b=new Graybox();
+ for(let i=0;i<2400;i++){
+  const held=i%300<110;
+  a.step(1/120,held);b.step(1/120,held);
+  visibleObstacles(b.flight.distance,-232,1072);
+ }
+ assert.deepEqual(a.flight,b.flight);
+ assert.equal(a.robotHits,b.robotHits);assert.equal(a.aircraftHits,b.aircraftHits);
+});

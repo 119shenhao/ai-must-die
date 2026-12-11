@@ -5,6 +5,12 @@ import {Graybox} from './game/graybox.js';
 import {drawGraybox} from './render/graybox.js';
 import {PointerInput} from './input/pointer.js';
 import {AudioSystem} from './audio/audio.js';
+const landscape=new URLSearchParams(location.search).get('view')==='landscape';
+document.documentElement.classList.toggle('landscape',landscape);
+if(landscape){
+ document.title='AI Must Die | Landscape Graybox';
+ document.querySelector('header small')!.textContent='LANDSCAPE · TEST ROUTE';
+}
 const canvas=document.querySelector<HTMLCanvasElement>('#game')!;
 const status=document.querySelector<HTMLElement>('#status')!;
 const stats=document.querySelector<HTMLElement>('#stats')!;
@@ -12,7 +18,7 @@ const pause=document.querySelector<HTMLButtonElement>('#pause')!;
 const input=new PointerInput(canvas),audio=new AudioSystem(),clock=new FixedClock();
 let game=new Graybox(),renderer:Renderer|undefined,raf=0,last=0,started=false,paused=false;
 function stop(){cancelAnimationFrame(raf);raf=0;last=0;clock.reset();input.clear();}
-function init(){try{renderer=new Renderer(canvas);status.textContent='Hold to climb · Release to descend';start();}catch(e){renderer=undefined;status.textContent=String(e);}}
+function init(){try{renderer=new Renderer(canvas,landscape?1280:400,landscape?-220:0);status.textContent='Hold to climb · Release to descend';start();}catch(e){renderer=undefined;status.textContent=String(e);}}
 function start(){if(!raf&&renderer&&!document.hidden)raf=requestAnimationFrame(frame);}
 function frame(now:number){
  raf=0;if(!renderer||document.hidden)return;

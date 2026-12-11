@@ -2,7 +2,7 @@ type Color=readonly [number,number,number,number];
 export class Renderer {
   private gl:WebGL2RenderingContext;private program:WebGLProgram;private buffer:WebGLBuffer;private vao:WebGLVertexArrayObject;
   private data:number[]=[];
-  constructor(readonly canvas:HTMLCanvasElement){
+  constructor(readonly canvas:HTMLCanvasElement,readonly viewWidth=400,readonly viewLeft=0){
     const gl=canvas.getContext('webgl2',{alpha:false,antialias:true});
     if(!gl)throw new Error('WebGL 2 is required');
     this.gl=gl;
@@ -14,7 +14,7 @@ export class Renderer {
     };
     const vs=shader(gl.VERTEX_SHADER,`#version 300 es
 in vec2 aPosition;in vec4 aColor;out vec4 vColor;
-void main(){gl_Position=vec4(aPosition/vec2(200.0,-360.0)+vec2(-1.0,1.0),0.0,1.0);vColor=aColor;}`);
+void main(){gl_Position=vec4((aPosition-vec2(${this.viewLeft.toFixed(1)},0.0))/vec2(${(this.viewWidth/2).toFixed(1)},-360.0)+vec2(-1.0,1.0),0.0,1.0);vColor=aColor;}`);
     const fs=shader(gl.FRAGMENT_SHADER,`#version 300 es
 precision mediump float;in vec4 vColor;out vec4 color;void main(){color=vColor;}`);
     const p=gl.createProgram(),b=gl.createBuffer(),vao=gl.createVertexArray();
