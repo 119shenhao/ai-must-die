@@ -7,3 +7,5 @@ html.landscape #stage{width:min(100%,calc((100dvh - env(safe-area-inset-top) - e
  html.landscape header{padding-top:max(10px,calc(env(safe-area-inset-top) + 8px))}
  html.landscape footer{padding-bottom:max(10px,calc(env(safe-area-inset-bottom) + 8px))}
 }
+
+html.retro{background:#e9ddbf}html.retro body{background:#e9ddbf;color:#332f2a}html.retro header{font-family:system-ui,sans-serif;font-weight:950;letter-spacing:.08em}html.retro header>div{background:#f5e8c8;border:2px solid #34342c;border-radius:4px;padding:5px 10px;box-shadow:2px 2px 0 #34342c}html.retro small,html.retro #stats{color:#524b3b;font-size:10px;letter-spacing:.05em}html.retro button{background:#b64937;color:#fff2d4;border:2px solid #34342c;border-radius:5px;box-shadow:2px 2px 0 #34342c;font-weight:800}html.retro footer span{background:#f5e8c8;color:#34342c;border:1px solid #34342c;border-radius:4px;padding:5px 8px;font-weight:700}

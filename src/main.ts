@@ -3,16 +3,19 @@ import {FixedClock} from './engine/clock.js';
 import {Renderer} from './render/renderer.js';
 import {Graybox} from './game/graybox.js';
 import {drawGraybox} from './render/graybox.js';
+import {drawRetro} from './render/retro.js';
 import {PointerInput} from './input/pointer.js';
 import {AudioSystem} from './audio/audio.js';
 const view=new URLSearchParams(location.search).get('view');
-const near=view==='near';
+const retro=new URLSearchParams(location.search).get('art')==='retro';
+const near=view==='near'||retro;
 const landscape=view==='landscape'||near;
 const scrollSpeed=near?165:110;
 document.documentElement.classList.toggle('landscape',landscape);
+document.documentElement.classList.toggle('retro',retro);
 if(landscape){
  document.title=near?'AI Must Die | Near Graybox':'AI Must Die | Landscape Graybox';
- document.querySelector('header small')!.textContent=near?'LANDSCAPE · NEAR VIEW':'LANDSCAPE · ADAPTIVE VIEW';
+ document.querySelector('header small')!.textContent=retro?'RETRO LAB / ART TEST':near?'LANDSCAPE · NEAR VIEW':'LANDSCAPE · ADAPTIVE VIEW';
 }
 const canvas=document.querySelector<HTMLCanvasElement>('#game')!;
 const status=document.querySelector<HTMLElement>('#status')!;
@@ -26,7 +29,7 @@ function start(){if(!raf&&renderer&&!document.hidden)raf=requestAnimationFrame(f
 function frame(now:number){
  raf=0;if(!renderer||document.hidden)return;
  const alpha=started&&!paused?clock.advance(last?(now-last)/1000:0,dt=>game.step(dt,input.held)):1;last=now;
- drawGraybox(renderer,game,alpha);
+ (retro?drawRetro:drawGraybox)(renderer,game,alpha);
  stats.textContent='Robot '+game.robotHits+'  |  Helicopter '+game.aircraftHits;
  start();
 }

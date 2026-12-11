@@ -49,5 +49,8 @@ precision mediump float;in vec4 vColor;out vec4 color;void main(){color=vColor;}
     const a=-dy/d*width/2,b=dx/d*width/2;
     this.quad(x+a,y+b,xx+a,yy+b,xx-a,yy-b,x-a,y-b,c);
   }
+  polygon(points:readonly (readonly [number,number])[],c:Color){
+    for(let i=1;i+1<points.length;i++){const a=points[0],b=points[i],d=points[i+1];this.vertex(a[0],a[1],c);this.vertex(b[0],b[1],c);this.vertex(d[0],d[1],c);}
+  }
   end(){const gl=this.gl;gl.useProgram(this.program);gl.uniform4f(this.cameraUniform,this.viewLeft,this.viewTop,this.viewWidth,this.viewHeight);gl.bindVertexArray(this.vao);gl.bindBuffer(gl.ARRAY_BUFFER,this.buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(this.data),gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,this.data.length/6);}
 }
