@@ -11,3 +11,5 @@
 2026-12-11 A01 美术风格可替换性：用户在需求讨论中明确批准作为硬性架构要求。权威正文见[引擎架构 A01](../development/ENGINE_ARCHITECTURE.md)，验收见[测试规范 A01](../development/TESTING_STANDARD.md)。本次仅修改文档，最终美术风格 Q08 仍待确认，游戏源码与既有技术栈不变；实现及验收未执行。下一步在核心物理切片阶段落实并验证表现层与模拟边界。文档检查以本次提交差异及 Project Guard 结果为准。
 
 2026-12-11 G01/Q01 灰模验证：用户批准先做可操作灰模再选美术。main 基线 a7b55b4；新增独立灰模模拟与几何渲染模块、循环测试路线、简化 AABB 接触计数及闪光、暂停/重置、首次触摸开始、保持画面比例；绳索增加实验横向受力以呈现摆动。权威需求见[操作](../design/PORTRAIT_GAMEPLAY.md)。未完成正式关节、碰撞解算、损伤、计分或关卡；实验参数不得当作已确认规格。CI 结果以对应提交 Actions 为准，视觉及真机手感待用户验收。下一步据实际运行画面调整比例与视野，再比较美术。
+
+2026-12-11 灰模在线预览：用户批准 GitHub Pages 发布；新增 [Pages 工作流](../../.github/workflows/pages.yml)，仅 main 构建测试通过后发布 dist/，保留手动触发；不发布原版研究或其他仓库文件。配置提交 5ee6eb5，首次运行 [48733707039](https://github.com/119shenhao/ai-must-die/actions/runs/48733707039)。仓库 Pages 尚未启用，连接器不支持设置写入，须所有者在 Settings > Pages 将 Source 设为 GitHub Actions；首次真实部署及手机验收尚未确认。灰模源码不变。
