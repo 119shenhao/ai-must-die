@@ -4,7 +4,7 @@
 
 | ID | 主题 | 权威位置 |
 |---|---|---|
-| G01/Q01 | 竖屏操作、飞行、镜头 | [操作](PORTRAIT_GAMEPLAY.md) |
+| G01/Q01 | 屏幕方向、单指操作、飞行、镜头（方案 C 暂定基线） | [操作](PORTRAIT_GAMEPLAY.md) |
 | G02/Q02 | 机器人、绳索、损伤 | [机器人](ROBOT_PHYSICS.md) |
 | Q03 | 机关 | [机关](HAZARD_DESIGN.md) |
 | G03/Q04 | 普通关卡、生成、难度 | [关卡](LEVEL_DESIGN_SYSTEM.md) |
