@@ -15,3 +15,5 @@
 2026-12-11 灰模在线预览：用户批准 GitHub Pages 发布；新增 [Pages 工作流](../../.github/workflows/pages.yml)，仅 main 构建测试通过后发布 dist/，保留手动触发；不发布原版研究或其他仓库文件。配置提交 5ee6eb5，首次运行 [48733707039](https://github.com/119shenhao/ai-must-die/actions/runs/48733707039)。首次运行因 Pages 未启用失败；用户随后开启 GitHub Actions 发布源，同一运行第2次尝试 build/deploy 均成功。手机运行仍须实际验收。灰模源码不变。
 
 2026-12-11 G01/Q01 横竖屏灰模对比：基线 main d53e6f5；用户要求新增横屏实验并保留竖屏。默认入口 https://119shenhao.github.io/ai-must-die/ ，横屏入口 https://119shenhao.github.io/ai-must-die/?view=landscape 。共享原模拟与关卡；仅扩大镜头及渲染可见范围并适配 HUD 容器，不改变正式竖屏需求或物理参数。新增视野与模拟一致性回归测试。实际 CI/发布以本次提交对应 Actions 为准，手机体验及最终方向待用户确认。
+
+2026-12-11 G01/Q01 横屏自适应：基线 main 54c0b96，上一版 Game CI、Project Guard 和 Pages 发布已成功（Pages #48742059031）。用户要求消除固定16:9造成的横屏黑边。本次横屏按画布实际宽高比更新 WebGL 投影，保持720逻辑高度、等比物体和载具25%横向位置，HUD 适配安全区；竖屏入口及物理不变。增加相机比例和超宽视野回归测试。具体规范见[操作](../design/PORTRAIT_GAMEPLAY.md)，实际发布及真机验收以对应证据为准。

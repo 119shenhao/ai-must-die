@@ -10,8 +10,8 @@ const route=[
 ] as const;
 export const routeLength=1800;
 export function visibleObstacles(distance:number,minX=-12,maxX=412):Obstacle[]{
- const cycle=Math.floor(distance/routeLength), result:Obstacle[]=[];
- for(let c=cycle-1;c<=cycle+1;c++){if(c<0)continue;route.forEach((o,i)=>{
+ const first=Math.max(0,Math.floor((distance+minX)/routeLength)-1),last=Math.floor((distance+maxX)/routeLength)+1,result:Obstacle[]=[];
+ for(let c=first;c<=last;c++){route.forEach((o,i)=>{
  const x=o.x+c*routeLength-distance;
  if(x+o.w>=minX&&x<=maxX)result.push({...o,x,id:c*route.length+i});
  });}return result;

@@ -11,6 +11,7 @@
     "src/engine/clock.ts",
     "src/physics/rope.ts",
     "src/game/flight.ts",
-    "src/game/graybox.ts"
+    "src/game/graybox.ts",
+    "src/render/camera.ts"
   ]
 }

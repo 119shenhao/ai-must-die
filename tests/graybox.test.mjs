@@ -30,3 +30,20 @@ test('wide camera reveals upcoming obstacles without changing the simulation',()
  assert.deepEqual(a.flight,b.flight);
  assert.equal(a.robotHits,b.robotHits);assert.equal(a.aircraftHits,b.aircraftHits);
 });
+
+import {cameraView} from '../.test-build/render/camera.js';
+test('adaptive camera fills different aspect ratios at uniform scale',()=>{
+ for(const [w,h] of [[1280,720],[926,428],[844,390],[1024,768],[2400,1080],[1,1]]){
+  const c=cameraView(true,w,h);
+  assert.ok(Math.abs(c.width/720-w/h)<1e-9);
+  assert.ok(Math.abs((100-c.left)/c.width-.25)<1e-9);
+  assert.ok(Number.isFinite(c.left));
+ }
+ assert.deepEqual(cameraView(false,926,428),{width:400,left:0});
+ assert.deepEqual(cameraView(true,0,0),{width:1280,left:-220});
+});
+test('very wide camera includes obstacles over multiple route cycles',()=>{
+ const o=visibleObstacles(0,-1000,5000);
+ assert.ok(o.some(x=>x.id===16));
+ assert.equal(new Set(o.map(x=>x.id)).size,o.length);
+});
